@@ -7,10 +7,13 @@
 export const GOOGLE_SHEET_ID = "1-kyVXnl-MqGwpkdFyWk-07T26S0IRKmunHyVuSKCW9c";
 export const GOOGLE_SHEET_SHARE_URL = "https://docs.google.com/spreadsheets/d/1-kyVXnl-MqGwpkdFyWk-07T26S0IRKmunHyVuSKCW9c/edit?usp=sharing";
 
+// Verified Active Google Apps Script Web App Endpoint
+export const DEFAULT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbw_zr1p3JzuQcXhLXqVqzsaLCNgTHhKTqlLcTGt57UiaAX8AoIRDb-WCHJ1_xas10TPjw/exec";
+
 const STORAGE_KEY = "anvion_google_sheet_webhook";
 
 /**
- * Get active Webhook URL (from localStorage, window global, or empty default)
+ * Get active Webhook URL (from localStorage override, window global, or verified default)
  */
 export function getGoogleSheetWebhookUrl() {
   if (typeof window !== "undefined") {
@@ -20,7 +23,7 @@ export function getGoogleSheetWebhookUrl() {
       return window.__ANVION_SHEET_WEBHOOK__;
     }
   }
-  return "";
+  return DEFAULT_WEBHOOK_URL;
 }
 
 /**

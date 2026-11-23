@@ -836,6 +836,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             servicesNeeded: [formData.get("projectType") || "Website Development"]
           };
 
+          // Sync to Google Sheets
+          try {
+            const sheetsModule = await import("./js/google-sheets.js");
+            if (sheetsModule && sheetsModule.sendContactToGoogleSheet) {
+              await sheetsModule.sendContactToGoogleSheet({
+                name: payload.name,
+                email: payload.email,
+                phone: payload.phone,
+                company: payload.company,
+                serviceCategory: payload.projectType,
+                budget: payload.budget,
+                scope: `[Start a Project: ${payload.enquiryId}] ${payload.description} | Timeline: ${payload.timeline}`
+              });
+            }
+          } catch (sheetErr) {
+            console.warn("[Google Sheets Sync] Start-a-project notice:", sheetErr);
+          }
+
           // Submit the project enquiry to the backend and only confirm after a successful response.
           try {
             const response = await fetch("/api/project-enquiries", {
