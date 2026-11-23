@@ -670,28 +670,27 @@
 
           // 1. Direct Sync to Google Sheets
           try {
+            const contactLead = {
+              source: "Contact Form",
+              name: payload.name,
+              email: payload.email,
+              phone: payload.phone,
+              company: payload.company,
+              country: "India",
+              service: payload.service,
+              serviceCategory: payload.service,
+              budget: payload.budget,
+              message: payload.message,
+              scope: payload.service || "General Inquiry",
+              status: "NEW"
+            };
+
             if (typeof window.sendContactToGoogleSheet === "function") {
-              await window.sendContactToGoogleSheet({
-                name: payload.name,
-                email: payload.email,
-                phone: payload.phone,
-                company: payload.company,
-                serviceCategory: payload.service,
-                budget: payload.budget,
-                scope: payload.message
-              });
+              await window.sendContactToGoogleSheet(contactLead);
             } else {
               const sheetsModule = await import("/js/google-sheets.js");
               if (sheetsModule && sheetsModule.sendContactToGoogleSheet) {
-                await sheetsModule.sendContactToGoogleSheet({
-                  name: payload.name,
-                  email: payload.email,
-                  phone: payload.phone,
-                  company: payload.company,
-                  serviceCategory: payload.service,
-                  budget: payload.budget,
-                  scope: payload.message
-                });
+                await sheetsModule.sendContactToGoogleSheet(contactLead);
               }
             }
           } catch (sheetErr) {

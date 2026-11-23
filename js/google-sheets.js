@@ -47,13 +47,24 @@ export async function sendContactToGoogleSheet(formData) {
 
   const payload = {
     timestamp: timestamp,
+    enquiryId: formData.enquiryId || formData.id || "",
+    source: formData.source || (formData.enquiryId ? "Start a Project" : "Contact Form"),
     name: formData.name || "Website Lead",
     email: formData.email || "",
     phone: formData.phone || "",
     company: formData.company || "",
+    country: formData.country || "India",
     service: formData.service || formData.serviceCategory || "General Inquiry",
+    serviceCategory: formData.serviceCategory || formData.service || "General Inquiry",
     budget: formData.budget || "Unspecified",
-    message: formData.message || formData.scope || ""
+    timeline: formData.timeline || "",
+    pageCount: formData.pageCount || "",
+    preferredTech: formData.preferredTech || "",
+    features: formData.features || "",
+    description: formData.description || "",
+    message: formData.message || formData.description || formData.scope || "",
+    scope: formData.scope || formData.pageCount || "",
+    status: formData.status || "NEW"
   };
 
   if (!webhookUrl) {

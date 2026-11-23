@@ -839,28 +839,33 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           // 1. Sync directly to Google Sheets
           try {
+            const sheetLead = {
+              enquiryId: payload.enquiryId,
+              source: "Start a Project",
+              name: payload.name,
+              email: payload.email,
+              phone: payload.phone,
+              company: payload.company,
+              country: payload.country,
+              service: payload.projectType,
+              serviceCategory: payload.projectType,
+              budget: payload.budget,
+              timeline: payload.timeline,
+              pageCount: payload.pageCount,
+              preferredTech: payload.preferredTech,
+              features: payload.features,
+              description: payload.description,
+              message: payload.description,
+              scope: payload.pageCount || payload.features || "Standard",
+              status: "NEW"
+            };
+
             if (typeof window.sendContactToGoogleSheet === "function") {
-              await window.sendContactToGoogleSheet({
-                name: payload.name,
-                email: payload.email,
-                phone: payload.phone,
-                company: payload.company,
-                serviceCategory: payload.projectType,
-                budget: payload.budget,
-                scope: `[Start a Project: ${payload.enquiryId}] ${payload.description} | Scope: ${payload.pageCount || payload.features || 'Standard'} | Timeline: ${payload.timeline}`
-              });
+              await window.sendContactToGoogleSheet(sheetLead);
             } else {
               const sheetsModule = await import("/js/google-sheets.js");
               if (sheetsModule && sheetsModule.sendContactToGoogleSheet) {
-                await sheetsModule.sendContactToGoogleSheet({
-                  name: payload.name,
-                  email: payload.email,
-                  phone: payload.phone,
-                  company: payload.company,
-                  serviceCategory: payload.projectType,
-                  budget: payload.budget,
-                  scope: `[Start a Project: ${payload.enquiryId}] ${payload.description} | Scope: ${payload.pageCount || payload.features || 'Standard'} | Timeline: ${payload.timeline}`
-                });
+                await sheetsModule.sendContactToGoogleSheet(sheetLead);
               }
             }
           } catch (sheetErr) {
