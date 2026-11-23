@@ -7,6 +7,7 @@
   <meta name="description" content="Get in touch with ANVION IT SERVICES. Discuss custom software development, web applications, mobile apps, digital marketing, or enterprise IT solutions with our engineering team." />
 
   <!-- Tailwind CSS CDN with plugins -->
+  <script type="module" src="/js/google-sheets.js"></script>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 
   <!-- Google Fonts -->
@@ -669,9 +670,8 @@
 
           // 1. Direct Sync to Google Sheets
           try {
-            const sheetsModule = await import("./js/google-sheets.js");
-            if (sheetsModule && sheetsModule.sendContactToGoogleSheet) {
-              await sheetsModule.sendContactToGoogleSheet({
+            if (typeof window.sendContactToGoogleSheet === "function") {
+              await window.sendContactToGoogleSheet({
                 name: payload.name,
                 email: payload.email,
                 phone: payload.phone,
@@ -680,6 +680,19 @@
                 budget: payload.budget,
                 scope: payload.message
               });
+            } else {
+              const sheetsModule = await import("/js/google-sheets.js");
+              if (sheetsModule && sheetsModule.sendContactToGoogleSheet) {
+                await sheetsModule.sendContactToGoogleSheet({
+                  name: payload.name,
+                  email: payload.email,
+                  phone: payload.phone,
+                  company: payload.company,
+                  serviceCategory: payload.service,
+                  budget: payload.budget,
+                  scope: payload.message
+                });
+              }
             }
           } catch (sheetErr) {
             console.warn("[Contact] Google Sheets dispatch notice:", sheetErr);

@@ -84,3 +84,11 @@ export async function sendContactToGoogleSheet(formData) {
     return { success: false, error: error.message };
   }
 }
+
+// Attach to browser global scope for seamless accessibility across pages and scripts
+if (typeof window !== "undefined") {
+  window.sendContactToGoogleSheet = sendContactToGoogleSheet;
+  window.getGoogleSheetWebhookUrl = getGoogleSheetWebhookUrl;
+  window.setGoogleSheetWebhookUrl = setGoogleSheetWebhookUrl;
+}
+

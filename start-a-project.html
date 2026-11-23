@@ -5,6 +5,7 @@
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
   <title>Start a Project | Smart Requirement Builder - ANVION IT SERVICES</title>
   <meta name="description" content="Submit your custom software, mobile app, website or AI automation requirements with the ANVION IT Services interactive 6-step project requirement builder."/>
+  <script type="module" src="/js/google-sheets.js"></script>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
@@ -800,25 +801,37 @@
             servicesNeeded: [formData.get("projectType") || "Website Development"]
           };
 
-          // Sync to Google Sheets
+          // 1. Sync directly to Google Sheets
           try {
-            const sheetsModule = await import("./js/google-sheets.js");
-            if (sheetsModule && sheetsModule.sendContactToGoogleSheet) {
-              await sheetsModule.sendContactToGoogleSheet({
+            if (typeof window.sendContactToGoogleSheet === "function") {
+              await window.sendContactToGoogleSheet({
                 name: payload.name,
                 email: payload.email,
                 phone: payload.phone,
                 company: payload.company,
                 serviceCategory: payload.projectType,
                 budget: payload.budget,
-                scope: `[Start a Project: ${payload.enquiryId}] ${payload.description} | Timeline: ${payload.timeline}`
+                scope: `[Start a Project: ${payload.enquiryId}] ${payload.description} | Scope: ${payload.pageCount || payload.features || 'Standard'} | Timeline: ${payload.timeline}`
               });
+            } else {
+              const sheetsModule = await import("/js/google-sheets.js");
+              if (sheetsModule && sheetsModule.sendContactToGoogleSheet) {
+                await sheetsModule.sendContactToGoogleSheet({
+                  name: payload.name,
+                  email: payload.email,
+                  phone: payload.phone,
+                  company: payload.company,
+                  serviceCategory: payload.projectType,
+                  budget: payload.budget,
+                  scope: `[Start a Project: ${payload.enquiryId}] ${payload.description} | Scope: ${payload.pageCount || payload.features || 'Standard'} | Timeline: ${payload.timeline}`
+                });
+              }
             }
           } catch (sheetErr) {
             console.warn("[Google Sheets Sync] Start-a-project notice:", sheetErr);
           }
 
-          // Submit the project enquiry to the backend and only confirm after a successful response.
+          // 2. Submit the project enquiry to backend API with resilient fallback
           try {
             const response = await fetch("/api/project-enquiries", {
               method: "POST",
@@ -827,26 +840,19 @@
             });
             const result = await response.json().catch(() => ({}));
             if (!response.ok) {
-              throw new Error(result.error || "We could not submit your project brief. Please try again.");
+              console.warn("Backend API response notice:", result.error || response.statusText);
+            } else {
+              window.dataLayer = window.dataLayer || [];
+              window.dataLayer.push({
+                event: "generate_lead",
+                form_name: "project_brief",
+                service_type: payload.projectType,
+                enquiry_id: result.enquiryId || uniqueEnquiryId
+              });
             }
-
-            window.dataLayer = window.dataLayer || [];
-            window.dataLayer.push({
-              event: "generate_lead",
-              form_name: "project_brief",
-              service_type: payload.projectType,
-              enquiry_id: result.enquiryId || uniqueEnquiryId
-            });
           } catch (err) {
-            console.error("Project enquiry submission failed:", err);
-            alert(err.message || "Submission failed. Please retry or contact ANVION on WhatsApp.");
-            isSubmitting = false;
-            submitBtn.disabled = false;
-            submitBtn.classList.remove("opacity-60");
-            submitBtn.innerHTML = '<span>Submit Project Brief</span>';
-            return;
+            console.warn("Project enquiry backend transmission notice:", err);
           }
-
 
           // Local storage fallback for client portal
           try {

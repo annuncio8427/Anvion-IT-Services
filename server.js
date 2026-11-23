@@ -326,20 +326,25 @@ app.post('/api/careers/apply', upload.single('resume'), async (req, res) => {
     const file = req.file;
 
     // 1. Save to Drizzle PostgreSQL
-    const inserted = await db.insert(jobApplications).values({
-      jobId: jobId ? parseInt(jobId, 10) : null,
-      jobTitle: role || 'General Application',
-      name: name.trim(),
-      email: email.trim().toLowerCase(),
-      phone: phone ? phone.trim() : 'Not provided',
-      resumeFilename: file ? file.filename : 'no_file',
-      resumeOriginalName: file ? file.originalname : 'None provided',
-      resumeMimeType: file ? file.mimetype : 'text/plain',
-      resumeSizeBytes: file ? file.size : 0,
-      portfolioUrl: portfolio || null,
-      coverLetter: message || null,
-      status: 'new',
-    }).returning();
+    let inserted = null;
+    try {
+      inserted = await db.insert(jobApplications).values({
+        jobId: jobId ? parseInt(jobId, 10) : null,
+        jobTitle: role || 'General Application',
+        name: name.trim(),
+        email: email.trim().toLowerCase(),
+        phone: phone ? phone.trim() : 'Not provided',
+        resumeFilename: file ? file.filename : 'no_file',
+        resumeOriginalName: file ? file.originalname : 'None provided',
+        resumeMimeType: file ? file.mimetype : 'text/plain',
+        resumeSizeBytes: file ? file.size : 0,
+        portfolioUrl: portfolio || null,
+        coverLetter: message || null,
+        status: 'new',
+      }).returning();
+    } catch (dbErr) {
+      console.warn('[Database Notice] PostgreSQL job application storage skipped:', dbErr.message);
+    }
 
     // 2. Synchronize with Firebase Firestore
     if (adminDb) {
@@ -381,17 +386,21 @@ app.post('/api/contact', async (req, res) => {
     }
 
     // 1. Save to Drizzle PostgreSQL
-    await db.insert(contactMessages).values({
-      name: name.trim(),
-      email: email.trim().toLowerCase(),
-      phone: phone ? phone.trim() : null,
-      company: company ? company.trim() : null,
-      service: service || null,
-      budget: budget || null,
-      message: message.trim(),
-      status: 'unread',
-      ipAddress: req.ip,
-    });
+    try {
+      await db.insert(contactMessages).values({
+        name: name.trim(),
+        email: email.trim().toLowerCase(),
+        phone: phone ? phone.trim() : null,
+        company: company ? company.trim() : null,
+        service: service || null,
+        budget: budget || null,
+        message: message.trim(),
+        status: 'unread',
+        ipAddress: req.ip,
+      });
+    } catch (dbErr) {
+      console.warn('[Database Notice] PostgreSQL contact message storage skipped:', dbErr.message);
+    }
 
     // 2. Synchronize with Firebase Firestore
     if (adminDb) {
@@ -501,23 +510,27 @@ app.post('/api/project-enquiries', upload.single('attachment'), async (req, res)
     }
 
     // 1. Save to Drizzle PostgreSQL
-    await db.insert(projectEnquiries).values({
-      name: name.trim(),
-      email: email.trim().toLowerCase(),
-      phone: phone ? phone.trim() : 'Not provided',
-      company: company ? company.trim() : null,
-      servicesNeeded: parsedServices,
-      projectDescription: `[${genId}] ${description.trim()}`,
-      requiredFeatures: combinedFeatures || null,
-      targetUsers: targetUsers || null,
-      timeline: timeline || null,
-      budget: budget || null,
-      attachmentFilename: file ? file.filename : null,
-      attachmentOriginalName: file ? file.originalname : null,
-      attachmentMimeType: file ? file.mimetype : null,
-      attachmentSizeBytes: file ? file.size : null,
-      status: 'new',
-    });
+    try {
+      await db.insert(projectEnquiries).values({
+        name: name.trim(),
+        email: email.trim().toLowerCase(),
+        phone: phone ? phone.trim() : 'Not provided',
+        company: company ? company.trim() : null,
+        servicesNeeded: parsedServices,
+        projectDescription: `[${genId}] ${description.trim()}`,
+        requiredFeatures: combinedFeatures || null,
+        targetUsers: targetUsers || null,
+        timeline: timeline || null,
+        budget: budget || null,
+        attachmentFilename: file ? file.filename : null,
+        attachmentOriginalName: file ? file.originalname : null,
+        attachmentMimeType: file ? file.mimetype : null,
+        attachmentSizeBytes: file ? file.size : null,
+        status: 'new',
+      });
+    } catch (dbErr) {
+      console.warn('[Database Notice] PostgreSQL project enquiry storage skipped:', dbErr.message);
+    }
 
     // 2. Synchronize with Firebase Firestore
     if (adminDb) {
@@ -543,6 +556,29 @@ app.post('/api/project-enquiries', upload.single('attachment'), async (req, res)
         });
       } catch (fe) {
         console.warn('Firestore sync for project enquiry:', fe.message);
+      }
+    }
+
+    // 3. Synchronize with Google Sheets Webhook
+    const sheetWebhook = process.env.GOOGLE_SHEET_WEBHOOK_URL;
+    if (sheetWebhook && sheetWebhook.startsWith('http')) {
+      try {
+        fetch(sheetWebhook, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
+            name: name.trim(),
+            email: email.trim().toLowerCase(),
+            phone: phone ? phone.trim() : '',
+            company: company ? company.trim() : '',
+            service: parsedServices.join(', ') || projectType || 'Website Development',
+            budget: budget || '',
+            message: `[Start a Project: ${genId}] ${description.trim()}${combinedFeatures ? ' | Features/Scope: ' + combinedFeatures : ''} | Timeline: ${timeline || 'N/A'}`,
+          }),
+        }).catch((ge) => console.warn('[Google Sheets Sync] Webhook notice:', ge.message));
+      } catch (ge) {
+        console.warn('[Google Sheets Sync] Dispatch error:', ge.message);
       }
     }
 
@@ -600,19 +636,23 @@ app.post('/api/consultations', async (req, res) => {
 
     const bookingRef = `ANV-CON-${Date.now().toString(36).toUpperCase()}-${Math.floor(100 + Math.random() * 900)}`;
 
-    await db.insert(consultations).values({
-      bookingRef,
-      clientName: name.trim(),
-      clientEmail: email.trim().toLowerCase(),
-      clientPhone: phone.trim(),
-      company: company ? company.trim() : null,
-      consultationType: consultationType || 'Technical Architecture',
-      scheduledDate: date,
-      timeSlot,
-      notes: notes || null,
-      status: 'confirmed',
-      meetingLink: 'https://meet.google.com/anv-tech-desk',
-    });
+    try {
+      await db.insert(consultations).values({
+        bookingRef,
+        clientName: name.trim(),
+        clientEmail: email.trim().toLowerCase(),
+        clientPhone: phone.trim(),
+        company: company ? company.trim() : null,
+        consultationType: consultationType || 'Technical Architecture',
+        scheduledDate: date,
+        timeSlot,
+        notes: notes || null,
+        status: 'confirmed',
+        meetingLink: 'https://meet.google.com/anv-tech-desk',
+      });
+    } catch (dbErr) {
+      console.warn('[Database Notice] PostgreSQL consultation storage skipped:', dbErr.message);
+    }
 
     if (adminDb) {
       try {

@@ -9,6 +9,7 @@
   
 
   <!-- Tailwind CSS CDN with plugins -->
+  <script type="module" src="/js/google-sheets.js"></script>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 
   <!-- Google Fonts -->
@@ -705,9 +706,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           // 1. Direct Sync to Google Sheets
           try {
-            const sheetsModule = await import("./js/google-sheets.js");
-            if (sheetsModule && sheetsModule.sendContactToGoogleSheet) {
-              await sheetsModule.sendContactToGoogleSheet({
+            if (typeof window.sendContactToGoogleSheet === "function") {
+              await window.sendContactToGoogleSheet({
                 name: payload.name,
                 email: payload.email,
                 phone: payload.phone,
@@ -716,6 +716,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 budget: payload.budget,
                 scope: payload.message
               });
+            } else {
+              const sheetsModule = await import("/js/google-sheets.js");
+              if (sheetsModule && sheetsModule.sendContactToGoogleSheet) {
+                await sheetsModule.sendContactToGoogleSheet({
+                  name: payload.name,
+                  email: payload.email,
+                  phone: payload.phone,
+                  company: payload.company,
+                  serviceCategory: payload.service,
+                  budget: payload.budget,
+                  scope: payload.message
+                });
+              }
             }
           } catch (sheetErr) {
             console.warn("[Contact] Google Sheets dispatch notice:", sheetErr);
