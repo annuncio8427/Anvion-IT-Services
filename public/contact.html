@@ -675,7 +675,34 @@
             scope: data.scope || "General inquiry from upgraded contact interface"
           };
 
+          // 1. Direct Sync to Google Sheets
+          try {
+            const sheetsModule = await import("./js/google-sheets.js");
+            if (sheetsModule && sheetsModule.sendContactToGoogleSheet) {
+              await sheetsModule.sendContactToGoogleSheet(payload);
+            }
+          } catch (sheetErr) {
+            console.warn("[Contact] Google Sheets dispatch notice:", sheetErr);
+          }
+
+          // 2. Submit to Backend API (/api/contact)
           if (window.location.protocol.startsWith("http")) {
+            try {
+              fetch("/api/contact", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  name: payload.name,
+                  email: payload.email,
+                  phone: payload.phone,
+                  company: payload.company,
+                  service: payload.serviceCategory,
+                  budget: payload.budget,
+                  message: payload.scope
+                })
+              }).catch(e => console.warn("[Contact] API notice:", e));
+            } catch (apiErr) {}
+
             try {
               const auth = await import("./js/auth.js");
               if (auth && auth.submitProjectInquiry) {

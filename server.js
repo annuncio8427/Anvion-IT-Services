@@ -413,6 +413,29 @@ app.post('/api/contact', async (req, res) => {
       }
     }
 
+    // 3. Synchronize with Google Sheets Webhook
+    const sheetWebhook = process.env.GOOGLE_SHEET_WEBHOOK_URL;
+    if (sheetWebhook && sheetWebhook.startsWith('http')) {
+      try {
+        fetch(sheetWebhook, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
+            name: name.trim(),
+            email: email.trim().toLowerCase(),
+            phone: phone ? phone.trim() : '',
+            company: company ? company.trim() : '',
+            service: service || '',
+            budget: budget || '',
+            message: message.trim(),
+          }),
+        }).catch((ge) => console.warn('[Google Sheets Sync] Webhook notice:', ge.message));
+      } catch (ge) {
+        console.warn('[Google Sheets Sync] Dispatch error:', ge.message);
+      }
+    }
+
     res.status(201).json({
       success: true,
       message: 'Message delivered. Our engineering team will review and respond shortly.',

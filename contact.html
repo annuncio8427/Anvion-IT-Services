@@ -657,30 +657,58 @@
             if (inp.tagName === "TEXTAREA") data.message = inp.value.trim();
           });
 
+          const payload = {
+            name: data.name || "Contact Request",
+            email: data.email || "",
+            phone: data.phone || "",
+            company: data.company || "",
+            service: data.service || "General inquiry",
+            budget: data.budget || "Unspecified",
+            message: data.message || "General inquiry from contact interface"
+          };
+
+          // 1. Direct Sync to Google Sheets
           try {
-            const response = await fetch("/api/contact", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                name: data.name || "",
-                email: data.email || "",
-                phone: data.phone || "",
-                company: data.company || "",
-                service: data.service || "General inquiry",
-                budget: data.budget || "Unspecified",
-                message: data.message || ""
-              })
-            });
-            const result = await response.json().catch(() => ({}));
-            if (!response.ok) {
-              throw new Error(result.error || "We could not submit your message. Please try again.");
+            const sheetsModule = await import("./js/google-sheets.js");
+            if (sheetsModule && sheetsModule.sendContactToGoogleSheet) {
+              await sheetsModule.sendContactToGoogleSheet({
+                name: payload.name,
+                email: payload.email,
+                phone: payload.phone,
+                company: payload.company,
+                serviceCategory: payload.service,
+                budget: payload.budget,
+                scope: payload.message
+              });
+            }
+          } catch (sheetErr) {
+            console.warn("[Contact] Google Sheets dispatch notice:", sheetErr);
+          }
+
+          // 2. Submit to Backend API (/api/contact) with fallback
+          try {
+            if (window.location.protocol.startsWith("http")) {
+              const response = await fetch("/api/contact", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+              });
+              const result = await response.json().catch(() => ({}));
+              if (!response.ok) {
+                throw new Error(result.error || "We could not submit your message. Please try again.");
+              }
+            } else {
+              const raw = localStorage.getItem("anvion_user_inquiries");
+              const list = raw ? JSON.parse(raw) : [];
+              list.unshift({ ...payload, submittedAt: new Date().toISOString(), status: "Under Review" });
+              localStorage.setItem("anvion_user_inquiries", JSON.stringify(list));
             }
 
             window.dataLayer = window.dataLayer || [];
             window.dataLayer.push({
               event: "generate_lead",
               form_name: "contact_form",
-              service_type: data.service || "General inquiry"
+              service_type: payload.service || "General inquiry"
             });
 
             form.classList.add("hidden");
