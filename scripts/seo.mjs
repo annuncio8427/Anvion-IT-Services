@@ -187,6 +187,13 @@ function buildStructuredData(file, metadata, canonical, siteUrl) {
           areaServed: 'IN',
           availableLanguage: ['English', 'Tamil'],
         },
+        {
+          '@type': 'ContactPoint',
+          telephone: '+91 9042836927',
+          contactType: 'customer enquiries',
+          areaServed: 'IN',
+          availableLanguage: ['English', 'Tamil'],
+        },
       ],
       logo: {
         '@type': 'ImageObject',

@@ -191,6 +191,7 @@ test('SEO structured data includes the business location and service identity wi
   assert.ok(homepage.includes('629178'));
   assert.ok(homepage.includes('anvionitservices@gmail.com'));
   assert.ok(homepage.includes('+91 9150270802'));
+  assert.ok(homepage.includes('+91 9042836927'));
   assert.ok(!homepage.includes('aggregateRating'));
   assert.ok(!homepage.includes('"@type":"Review"'));
 });
