@@ -204,6 +204,7 @@ test('SEO structured data includes the business location and service identity wi
   assert.deepEqual(org.alternateName, ['Anvion', 'Anvion IT Services']);
   assert.equal(org.url, 'https://www.anvionitservices.in/');
   assert.equal(org.logo, 'https://www.anvionitservices.in/images/logo.png');
+  assert.equal(org.hasMap, 'https://share.google/EISNUuvcmOfdXeBbe');
   assert.deepEqual(org.sameAs, [
     'https://www.linkedin.com/in/anvion-it-services-1912163a8',
     'https://www.instagram.com/anvion_it_services',
@@ -257,9 +258,11 @@ test('Homepage uses local project imagery and links to dedicated marketing and d
   assert.ok(homepage.includes('Featured Client Impact'));
   assert.ok(homepage.includes('https://www.linkedin.com/in/anvion-it-services-1912163a8'));
   assert.ok(homepage.includes('https://www.instagram.com/anvion_it_services'));
+  assert.ok(homepage.includes('https://share.google/EISNUuvcmOfdXeBbe'));
   const contactHtml = read('./public/contact.html');
   assert.ok(contactHtml.includes('https://www.linkedin.com/in/anvion-it-services-1912163a8'));
   assert.ok(contactHtml.includes('https://www.instagram.com/anvion_it_services'));
+  assert.ok(contactHtml.includes('https://share.google/EISNUuvcmOfdXeBbe'));
 });
 
 test('Lead conversion event only follows successful backend form responses', () => {

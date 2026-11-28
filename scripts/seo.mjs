@@ -158,6 +158,7 @@ function buildOrganizationSchema(metadata, siteUrl, organizationId) {
     url: siteUrl + '/',
     logo: siteUrl + '/images/logo.png',
     image: siteUrl + '/images/logo.png',
+    hasMap: 'https://share.google/EISNUuvcmOfdXeBbe',
     sameAs: [
       'https://www.linkedin.com/in/anvion-it-services-1912163a8',
       'https://www.instagram.com/anvion_it_services',
