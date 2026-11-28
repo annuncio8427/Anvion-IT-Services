@@ -32,12 +32,12 @@ test('legacy JWT authentication has no built-in fallback secret', () => {
   assert.ok(auth.includes("decoded.role !== 'ADMIN'"));
 });
 
-test('client enquiry history uses the authenticated identity, not a query email', () => {
-  const route = server.match(/app\.get\('\/api\/my-enquiries',[\s\S]*?\n\}\);/);
-  assert.ok(route, 'my-enquiries route should exist');
-  assert.ok(route[0].includes('requireAuth'));
-  assert.ok(route[0].includes('req.user?.email'));
-  assert.ok(!route[0].includes('req.query.email'));
+test('client portal endpoints and pages are decommissioned', () => {
+  assert.ok(!server.includes('/api/portal/'), 'Client portal API routes should be removed');
+  assert.ok(!server.includes('/api/my-enquiries'), 'Legacy client enquiry endpoint should be removed');
+  for (const portalFile of ['./dashboard.html', './login.html', './signup.html', './profile.html']) {
+    assert.ok(!existsSync(new URL(portalFile, import.meta.url)), `Client portal page should be removed: ${portalFile}`);
+  }
 });
 
 test('public project and service endpoints expose published content only', () => {
@@ -237,9 +237,13 @@ test('Lead conversion event only follows successful backend form responses', () 
 });
 
 test('SEO build marks private account pages noindex and excludes them from sitemap', () => {
-  for (const file of ['admin.html', 'admin-login.html', 'admin/login.html', 'login.html', 'signup.html', 'forgot-password.html', 'profile.html', 'dashboard.html']) {
+  for (const file of ['admin.html', 'admin-login.html', 'admin/login.html', 'forgot-password.html']) {
     const html = read('./public/' + file);
     assert.ok(html.includes('<meta name="robots" content="noindex,nofollow">'), file + ' should be noindex');
+  }
+
+  for (const removedFile of ['login.html', 'signup.html', 'profile.html', 'dashboard.html']) {
+    assert.ok(!existsSync(new URL('./public/' + removedFile, import.meta.url)), removedFile + ' should not be published');
   }
 
   const sitemap = read('./public/sitemap.xml');
@@ -249,8 +253,10 @@ test('SEO build marks private account pages noindex and excludes them from sitem
   assert.ok(sitemap.includes('https://www.anvionitservices.in/project-homeluxe'));
   assert.ok(!sitemap.includes('.html</loc>'), 'sitemap should use Vercel clean canonical URLs');
   assert.ok(!sitemap.includes('/admin'));
-  assert.ok(!sitemap.includes('/login.html'));
-  assert.ok(!sitemap.includes('/profile.html'));
+  assert.ok(!sitemap.includes('/login'));
+  assert.ok(!sitemap.includes('/profile'));
+  assert.ok(!sitemap.includes('/dashboard'));
+  assert.ok(!sitemap.includes('/portal'));
 
   const robots = read('./public/robots.txt');
   assert.ok(robots.includes('User-agent: *'));
@@ -326,8 +332,6 @@ test('Shared responsive stylesheet is injected into every public page family', (
     './public/services.html',
     './public/portfolio.html',
     './public/contact.html',
-    './public/login.html',
-    './public/signup.html',
     './public/admin.html',
     './public/admin/login.html',
   ]) {
@@ -362,27 +366,16 @@ test('extended admin portal routes strictly enforce requireAdminAuth', () => {
   }
 });
 
-test('client portal routes strictly require user authentication and ownership', () => {
-  const portalRoutes = [
-    '/api/portal/overview',
-    '/api/portal/invoices',
-    '/api/portal/tickets',
-    '/api/portal/projects',
-    '/api/portal/tasks',
-    '/api/portal/payments',
-    '/api/portal/profile'
-  ];
-
-  for (const p of portalRoutes) {
-    const regex = new RegExp(`app\\.(?:get|post|patch)\\(\\s*['"]` + p.replace('/', '\\/') + `(?:\\/[a-zA-Z0-9_\\-]+)?['"]\\s*,\\s*([A-Za-z_$][\\w$]*)`);
-    const match = server.match(regex);
-    assert.ok(match, `Portal route ${p} should be registered in server.js`);
-    assert.equal(match[1], 'requireAuth', `Portal route ${p} must use requireAuth`);
+test('public website pages do not expose client portal links', () => {
+  for (const file of ['./public/index.html', './public/services.html', './public/contact.html', './public/start-a-project.html']) {
+    const html = read(file);
+    assert.ok(!html.includes('href="/dashboard"'), file + ' should not link to /dashboard');
+    assert.ok(!html.includes('href="dashboard.html"'), file + ' should not link to dashboard.html');
+    assert.ok(!html.includes('Client Portal'), file + ' should not display Client Portal button or link');
   }
 });
 
-test('task tracking enforces client visibility restrictions', () => {
-  assert.ok(server.includes('isClientVisible === true'), 'Server must filter client-visible tasks');
+test('task tracking enforces client visibility restrictions in Firestore rules', () => {
   assert.ok(rules.includes("existing().get('isClientVisible', false) == true"), 'Firestore rules must check isClientVisible');
 });
 

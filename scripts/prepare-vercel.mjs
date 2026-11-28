@@ -76,11 +76,7 @@ const PRIVATE_HTML_PAGES = new Set([
   'admin.html',
   'admin-login.html',
   'admin/login.html',
-  'login.html',
-  'signup.html',
   'forgot-password.html',
-  'profile.html',
-  'dashboard.html',
 ]);
 
 function injectGoogleTagManager(directory) {
@@ -197,8 +193,7 @@ function injectImagePerformanceHints(directory) {
 
 function injectConversionTracking(directory) {
   const privatePages = new Set([
-    '404.html', 'admin.html', 'admin-login.html', 'admin/login.html',
-    'login.html', 'signup.html', 'forgot-password.html', 'profile.html', 'dashboard.html',
+    '404.html', 'admin.html', 'admin-login.html', 'admin/login.html', 'forgot-password.html',
   ]);
   let updated = 0;
 

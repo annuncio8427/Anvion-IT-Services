@@ -420,7 +420,7 @@
         <div class="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 class="text-lg font-bold font-display text-white">Engineering Tasks &amp; Milestones</h2>
-            <p class="text-xs text-on-surface-variant">Assign sprints, track delivery progress, and toggle client visibility for portal synchronization.</p>
+            <p class="text-xs text-on-surface-variant">Assign sprints, track delivery progress, and toggle client visibility for project reporting.</p>
           </div>
           <div class="flex items-center gap-3">
             <button onclick="openModal('addTaskModal')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-brand-blue hover:bg-brand-hover text-white text-xs font-semibold shadow-md shadow-brand-blue/20">
@@ -1422,7 +1422,7 @@
         </div>
         <div class="flex items-center gap-2 pt-2">
           <input type="checkbox" id="taskIsClientVisible" checked class="rounded border-surface-border bg-black/60 text-brand-blue"/>
-          <label for="taskIsClientVisible" class="text-white cursor-pointer font-medium">Visible to Client in their Portal</label>
+          <label for="taskIsClientVisible" class="text-white cursor-pointer font-medium">Visible in Client Summary</label>
         </div>
         <div class="flex justify-end gap-3 pt-3 border-t border-surface-border">
           <button type="button" onclick="closeModal('addTaskModal')" class="px-4 py-2 border border-surface-border text-on-surface-variant rounded-lg">Cancel</button>
@@ -2877,7 +2877,7 @@
           <td class="p-4 text-xs text-on-surface">${t.assignedStaff || 'Team'}</td>
           <td class="p-4 font-mono text-[11px]">${t.dueDate || 'Flexible'}</td>
           <td class="p-4"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${t.priority === 'high' ? 'bg-red-500/20 text-red-400' : 'bg-white/10 text-on-surface'}">${t.priority.toUpperCase()}</span></td>
-          <td class="p-4"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${t.isClientVisible ? 'bg-emerald-500/20 text-emerald-400' : 'bg-neutral-800 text-neutral-400'}">${t.isClientVisible ? 'CLIENT PORTAL' : 'INTERNAL ONLY'}</span></td>
+          <td class="p-4"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${t.isClientVisible ? 'bg-emerald-500/20 text-emerald-400' : 'bg-neutral-800 text-neutral-400'}">${t.isClientVisible ? 'CLIENT VISIBLE' : 'INTERNAL ONLY'}</span></td>
           <td class="p-4"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/10 text-cyan-400">${t.status}</span></td>
           <td class="p-4 text-right">
             <button onclick="toggleTaskVisibility('${t.id}', ${t.isClientVisible})" class="px-2 py-1 rounded text-[10px] font-mono border border-surface-border hover:bg-white/5 text-on-surface">Toggle Visibility</button>
@@ -3053,7 +3053,7 @@
 
     window.toggleTaskVisibility = async function(id, current) {
       await fetch('/api/admin/tasks/' + id, { method: 'PATCH', headers: getAuthHeaders(), body: JSON.stringify({ isClientVisible: !current }) });
-      showToast('Visibility Toggled', 'Task visibility updated for Client Portal.');
+      showToast('Visibility Toggled', 'Task client visibility status updated.');
       loadExtendedModules();
     };
 

@@ -472,44 +472,6 @@ export async function uploadMediaFile(file, folder = 'uploads') {
   };
 }
 
-/**
- * Fetch enquiries associated with the current user
- */
-export async function getUserEnquiries() {
-  const user = auth.currentUser;
-  if (!user) return [];
-
-  // Try fetching from backend endpoint with auth
-  try {
-    const token = await user.getIdToken();
-    const res = await fetch(`/api/my-enquiries?email=${encodeURIComponent(user.email)}`, {
-      headers: { Authorization: `Bearer ${token}` }
-    });
-    if (res.ok) {
-      const data = await res.json();
-      if (Array.isArray(data) && data.length > 0) {
-        return data;
-      }
-    }
-  } catch (e) {
-    console.warn('Backend query for enquiries failed, checking Firestore directly:', e);
-  }
-
-  // Fallback to Firestore client query
-  try {
-    const q = query(
-      collection(db, 'projectEnquiries'),
-      where('userId', '==', user.uid),
-      orderBy('createdAt', 'desc'),
-      limit(25)
-    );
-    const snap = await getDocs(q);
-    return snap.docs.map(d => ({ id: d.id, ...d.data() }));
-  } catch (fe) {
-    return [];
-  }
-}
-
 export {
   // Firestore primitives
   doc,

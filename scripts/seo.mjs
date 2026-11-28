@@ -136,11 +136,7 @@ const NOINDEX_PAGES = [
   'admin.html',
   'admin-login.html',
   'admin/login.html',
-  'login.html',
-  'signup.html',
   'forgot-password.html',
-  'profile.html',
-  'dashboard.html',
 ];
 
 const escapeHtml = (value) => String(value)

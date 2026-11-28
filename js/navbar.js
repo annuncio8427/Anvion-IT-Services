@@ -1,58 +1,8 @@
 /**
- * ANVION IT SERVICES - Universal Modern Navbar & Auth State Controller
- * Manages responsive drawer, auth state sync, and header enhancements across all pages
- * Engineered to run seamlessly on both http(s):// web servers and file:/// local execution
+ * ANVION IT SERVICES - Universal Modern Navbar Controller
+ * Manages active link highlighting, responsive mobile drawer, and header utilities across all pages.
+ * Engineered to run seamlessly on both http(s):// web servers and file:/// local execution.
  */
-
-// Helper to safely retrieve cached user from localStorage
-function getActiveCachedUser() {
-  try {
-    const raw = localStorage.getItem("anvion_active_user");
-    return raw ? JSON.parse(raw) : null;
-  } catch (e) {
-    return null;
-  }
-}
-
-// Helper to safely perform logout
-function performLogout() {
-  try {
-    localStorage.removeItem("anvion_active_user");
-  } catch (e) {}
-
-  // If on http/https, notify auth.js if available
-  if (window.location.protocol.startsWith("http")) {
-    import("./auth.js")
-      .then(m => {
-        if (m && m.logoutUser) return m.logoutUser();
-      })
-      .catch(() => {})
-      .finally(() => {
-        window.location.reload();
-      });
-  } else {
-    window.location.reload();
-  }
-}
-
-// Helper to safely locate ONLY the action buttons container (never <nav>!)
-function findHeaderActionContainer(header) {
-  // Find trailing action containers (where Client Portal, Sign In, or Start a Project buttons live)
-  const candidates = header.querySelectorAll("div.hidden.md\\:flex, div.hidden.lg\\:flex, div.flex.items-center.gap-3\\.5, div.flex.items-center.gap-4");
-  
-  for (const div of candidates) {
-    // Strictly skip <nav> or any container inside <nav>
-    if (div.tagName === "NAV" || div.closest("nav")) continue;
-    // Skip containers with more than 3 links (those are nav menus)
-    const links = div.querySelectorAll("a");
-    if (links.length > 3) continue;
-    // Ensure it contains an action button
-    if (div.querySelector("a[href*='start-a-project'], a[href*='login'], a[href*='dashboard'], a[href*='contact']")) {
-      return div;
-    }
-  }
-  return null;
-}
 
 // Initialize when DOM is ready
 if (document.readyState === "loading") {
@@ -73,50 +23,13 @@ function initNavbar() {
     img.classList.add("object-contain");
   });
 
-  // 2. Identify Action Container (strictly trailing action buttons, NEVER <nav>)
-  const actionContainer = findHeaderActionContainer(header);
-
-  // 3. Setup or replace Mobile Menu Drawer
+  // 2. Setup or replace Mobile Menu Drawer
   setupMobileDrawer(header);
 
-  // 4. Highlight active navigation link
+  // 3. Highlight active navigation link
   highlightActiveLink(header);
 
-  // 5. Auth state render from localStorage ONLY if a user is logged in
-  const initialUser = getActiveCachedUser();
-  if (initialUser && actionContainer) {
-    updateNavbarAuthState(header, actionContainer, initialUser);
-  }
-  updateMobileDrawerAuthState(initialUser);
-
-  // 6. Connect to local custom auth state change listener
-  window.addEventListener("anvion:auth-changed", (e) => {
-    const user = (e && e.detail && e.detail.user !== undefined) ? e.detail.user : getActiveCachedUser();
-    if (actionContainer) {
-      updateNavbarAuthState(header, actionContainer, user);
-    }
-    updateMobileDrawerAuthState(user);
-  });
-
-  // 7. If running on a web server (http:// or https://), hook into live Firebase Auth
-  if (window.location.protocol.startsWith("http")) {
-    import("./auth.js")
-      .then(authMod => {
-        if (authMod && typeof authMod.onAuthChange === "function") {
-          authMod.onAuthChange((user) => {
-            if (actionContainer) {
-              updateNavbarAuthState(header, actionContainer, user);
-            }
-            updateMobileDrawerAuthState(user);
-          });
-        }
-      })
-      .catch(() => {
-        // Standalone fallback mode active
-      });
-  }
-
-  // 8. Initialize Universal Floating WhatsApp Button
+  // 4. Initialize Universal Floating WhatsApp Button
   initWhatsAppWidget();
 }
 
@@ -126,7 +39,7 @@ function initNavbar() {
 function highlightActiveLink(header) {
   const currentPath = window.location.pathname.split("/").pop() || "index.html";
   const navLinks = header.querySelectorAll("nav a");
-  
+
   navLinks.forEach(link => {
     const href = link.getAttribute("href");
     if (!href) return;
@@ -142,101 +55,9 @@ function highlightActiveLink(header) {
 }
 
 /**
- * Updates Desktop Header Action Buttons based on User State
- * NEVER modifies <nav>!
- */
-function updateNavbarAuthState(header, actionContainer, user) {
-  if (!actionContainer || actionContainer.tagName === "NAV" || actionContainer.closest("nav")) return;
-
-  if (user) {
-    // Save original markup before overwriting with user profile
-    if (!actionContainer.getAttribute("data-original-html")) {
-      actionContainer.setAttribute("data-original-html", actionContainer.innerHTML);
-    }
-
-    const displayName = user.displayName || (user.email ? user.email.split("@")[0] : "Client");
-    const initials = displayName.split(" ").map(n => n[0]).join("").substring(0, 2).toUpperCase();
-    const avatarHtml = user.avatar 
-      ? `<img src="${user.avatar}" class="w-full h-full object-cover rounded-full" alt="${displayName}"/>`
-      : `<span class="text-xs font-bold text-brand-blue uppercase">${initials}</span>`;
-
-    actionContainer.innerHTML = `
-      <div class="relative" id="globalUserMenu">
-        <button id="globalUserDropdownBtn" class="flex items-center gap-2.5 py-1.5 px-3 rounded-full bg-white/[0.05] hover:bg-white/[0.09] border border-white/10 hover:border-brand-blue/50 transition-all">
-          <div class="w-7 h-7 rounded-full bg-brand-blue/20 border border-brand-blue/40 flex items-center justify-center overflow-hidden">
-            ${avatarHtml}
-          </div>
-          <span class="text-xs font-bold text-white max-w-[120px] truncate hidden lg:inline">${displayName}</span>
-          <span class="material-symbols-outlined text-sm text-neutral-400">expand_more</span>
-        </button>
-
-        <!-- Dropdown -->
-        <div id="globalUserDropdownMenu" class="hidden absolute right-0 mt-2 w-56 glass-dropdown rounded-xl p-2 z-50 shadow-2xl animate-in fade-in zoom-in-95 duration-150">
-          <div class="px-3 py-2 border-b border-white/10 mb-1">
-            <p class="text-xs font-bold text-white truncate">${displayName}</p>
-            <p class="text-[10px] text-neutral-400 truncate">${user.email || ""}</p>
-          </div>
-          
-          <a href="dashboard.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-white hover:bg-brand-blue/15 hover:text-brand-blue transition-colors">
-            <span class="material-symbols-outlined text-sm">dashboard</span>
-            Client Dashboard
-          </a>
-
-          <a href="start-a-project.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-neutral-300 hover:bg-white/5 transition-colors">
-            <span class="material-symbols-outlined text-sm">rocket_launch</span>
-            Submit Brief
-          </a>
-
-          <div class="border-t border-white/10 my-1 pt-1">
-            <button id="globalLogoutBtn" class="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-rose-400 hover:bg-rose-500/10 transition-colors">
-              <span class="material-symbols-outlined text-sm">logout</span>
-              Sign Out
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <a href="start-a-project.html" class="hidden sm:inline-flex bg-brand-blue hover:bg-brand-blue-hover text-white text-xs font-bold px-4 py-2 rounded-lg transition-all shadow-md shadow-brand-blue/20 btn-glow">
-        Start a Project
-      </a>
-    `;
-
-    // Dropdown toggle
-    const btn = document.getElementById("globalUserDropdownBtn");
-    const menu = document.getElementById("globalUserDropdownMenu");
-    const logout = document.getElementById("globalLogoutBtn");
-
-    if (btn && menu) {
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        menu.classList.toggle("hidden");
-      });
-
-      document.addEventListener("click", () => {
-        menu.classList.add("hidden");
-      });
-    }
-
-    if (logout) {
-      logout.addEventListener("click", () => {
-        performLogout();
-      });
-    }
-
-  } else {
-    // Restore original HTML if previously logged in
-    if (actionContainer.hasAttribute("data-original-html")) {
-      actionContainer.innerHTML = actionContainer.getAttribute("data-original-html");
-      actionContainer.removeAttribute("data-original-html");
-    }
-  }
-}
-
-/**
  * Creates and connects the mobile sliding drawer
  */
 function setupMobileDrawer(header) {
-  // Check if drawer already exists
   let drawer = document.getElementById("anvionMobileDrawer");
   if (!drawer) {
     drawer = document.createElement("div");
@@ -260,13 +81,8 @@ function setupMobileDrawer(header) {
             </button>
           </div>
 
-          <!-- User Card in Mobile Drawer -->
-          <div id="mobileUserCard" class="py-4 my-2 border-b border-white/10">
-            <!-- Injected by JS -->
-          </div>
-
           <!-- Nav Links -->
-          <nav class="flex flex-col space-y-1.5 pt-2" id="mobileDrawerNav">
+          <nav class="flex flex-col space-y-1.5 pt-4" id="mobileDrawerNav">
             <a href="index.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold text-neutral-300 hover:text-white hover:bg-white/5 transition-all">
               <span class="material-symbols-outlined text-base">home</span>
               Home
@@ -343,13 +159,11 @@ function setupMobileDrawer(header) {
 
   function openDrawer() {
     drawer.classList.remove("hidden");
-    // Force layout reflow so CSS transition runs immediately
     void drawer.offsetWidth;
     document.body.style.overflow = "hidden";
     backdrop.classList.remove("opacity-0");
     panel.classList.remove("translate-x-full");
 
-    // Hide floating WhatsApp button on mobile while drawer is active
     const wa = document.getElementById("anvionWhatsAppFloat");
     if (wa) wa.style.visibility = "hidden";
   }
@@ -400,39 +214,6 @@ function setupMobileDrawer(header) {
       closeDrawer();
     }
   });
-}
-
-/**
- * Updates User profile snippet in mobile drawer
- */
-function updateMobileDrawerAuthState(user) {
-  const container = document.getElementById("mobileUserCard");
-  if (!container) return;
-
-  if (user) {
-    const displayName = user.displayName || (user.email ? user.email.split("@")[0] : "Client");
-    container.innerHTML = `
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-full bg-brand-blue/20 border border-brand-blue/40 flex items-center justify-center text-brand-blue font-bold text-xs">
-            ${displayName[0].toUpperCase()}
-          </div>
-          <div>
-            <p class="text-xs font-bold text-white leading-tight">${displayName}</p>
-            <p class="text-[10px] text-neutral-400 leading-tight">${user.email || ""}</p>
-          </div>
-        </div>
-        <a href="dashboard.html" class="px-2.5 py-1 rounded bg-brand-blue/15 text-brand-blue text-[11px] font-bold">Portal</a>
-      </div>
-    `;
-  } else {
-    container.innerHTML = `
-      <a href="login.html" class="flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-white/[0.04] border border-white/10 text-xs font-bold text-white hover:text-brand-blue transition-colors">
-        <span class="material-symbols-outlined text-sm">login</span>
-        Sign In / Client Portal
-      </a>
-    `;
-  }
 }
 
 /**

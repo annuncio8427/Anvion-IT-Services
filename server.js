@@ -28,7 +28,7 @@ import {
   supportTickets,
   servicePricing,
 } from './src/db/schema.ts';
-import { requireAuth, requireAdminAuth } from './src/middleware/auth.js';
+import { requireAdminAuth } from './src/middleware/auth.js';
 import { adminAuth, adminDb } from './src/lib/firebase-admin.ts';
 
 
@@ -891,88 +891,6 @@ app.get('/api/blog-posts/:slug', async (req, res) => {
   }
 });
 
-// ==========================================
-// CLIENT PORTAL API (Protected by requireAuth)
-// ==========================================
-
-app.get('/api/portal/overview', requireAuth, async (req, res) => {
-  try {
-    const email = req.user?.email?.toLowerCase();
-    if (!email) return res.status(403).json({ error: 'Authenticated email required.' });
-
-    const clientEnquiries = await db.select().from(projectEnquiries).where(eq(projectEnquiries.email, email)).orderBy(desc(projectEnquiries.createdAt));
-    const clientMilestones = await db.select().from(projectMilestones).where(eq(projectMilestones.clientEmail, email)).orderBy(projectMilestones.sequenceOrder);
-    const clientInvoices = await db.select().from(invoices).where(eq(invoices.clientEmail, email)).orderBy(desc(invoices.createdAt));
-    const clientTickets = await db.select().from(supportTickets).where(eq(supportTickets.clientEmail, email)).orderBy(desc(supportTickets.createdAt));
-
-    res.json({
-      clientEmail: email,
-      enquiries: clientEnquiries,
-      milestones: clientMilestones,
-      invoices: clientInvoices,
-      tickets: clientTickets
-    });
-  } catch (error) {
-    res.status(500).json({ error: 'Failed to load portal overview' });
-  }
-});
-
-app.get('/api/portal/invoices', requireAuth, async (req, res) => {
-  try {
-    const email = req.user?.email?.toLowerCase();
-    if (!email) return res.status(403).json({ error: 'Authenticated email required.' });
-
-    const list = await db.select().from(invoices).where(eq(invoices.clientEmail, email)).orderBy(desc(invoices.createdAt));
-    res.json(list);
-  } catch (error) {
-    res.status(500).json({ error: 'Failed to retrieve invoices' });
-  }
-});
-
-app.get('/api/portal/tickets', requireAuth, async (req, res) => {
-  try {
-    const email = req.user?.email?.toLowerCase();
-    if (!email) return res.status(403).json({ error: 'Authenticated email required.' });
-
-    const list = await db.select().from(supportTickets).where(eq(supportTickets.clientEmail, email)).orderBy(desc(supportTickets.createdAt));
-    res.json(list);
-  } catch (error) {
-    res.status(500).json({ error: 'Failed to retrieve support tickets' });
-  }
-});
-
-app.post('/api/portal/tickets', requireAuth, async (req, res) => {
-  try {
-    const email = req.user?.email?.toLowerCase();
-    const name = req.user?.name || req.body.name || 'Client';
-    const { subject, message, priority } = req.body;
-
-    if (!email || !subject || !message) {
-      return res.status(400).json({ error: 'Subject and message are required.' });
-    }
-
-    const ticketRef = `ANV-TCK-${Date.now().toString(36).toUpperCase()}-${Math.floor(100 + Math.random() * 900)}`;
-
-    await db.insert(supportTickets).values({
-      ticketRef,
-      clientEmail: email,
-      clientName: name,
-      subject: subject.trim(),
-      message: message.trim(),
-      priority: priority || 'medium',
-      status: 'open',
-    });
-
-    res.status(201).json({
-      success: true,
-      ticketRef,
-      message: 'Support ticket submitted. An engineer will attend to your request.'
-    });
-  } catch (error) {
-    res.status(500).json({ error: 'Failed to create support ticket' });
-  }
-});
-
 // Endpoint: Client-Safe Firebase Config
 app.get('/api/firebase-config', (req, res) => {
   const configPath = path.join(publicDir, 'firebase-applet-config.json');
@@ -991,26 +909,6 @@ app.get('/api/firebase-config', (req, res) => {
     messagingSenderId: '514186575326',
     oAuthClientId: '514186575326-gou7sg4ft1b32dg08p4rc9v7f4usphuq.apps.googleusercontent.com'
   });
-});
-
-// Endpoint: Client's own enquiries (for /profile)
-app.get('/api/my-enquiries', requireAuth, async (req, res) => {
-  try {
-    // Never trust an email supplied in the query string; derive identity from the verified token.
-    const email = req.user?.email;
-    if (!email) {
-      return res.status(403).json({ error: 'An authenticated account with an email address is required.' });
-    }
-    const results = await db
-      .select()
-      .from(projectEnquiries)
-      .where(eq(projectEnquiries.email, String(email).trim().toLowerCase()))
-      .orderBy(desc(projectEnquiries.createdAt));
-
-    res.json(results);
-  } catch (err) {
-    res.status(500).json({ error: 'Failed to fetch personal enquiries' });
-  }
 });
 
 // Endpoint: Authoritative Admin Role Assignment (Strict RBAC)
@@ -2044,175 +1942,6 @@ app.patch('/api/admin/website-content/:id', requireAdminAuth, async (req, res) =
 });
 
 // ==========================================
-// CLIENT PORTAL EXTENSIONS (Protected by requireAuth)
-// ==========================================
-
-app.get('/api/portal/projects', requireAuth, async (req, res) => {
-  try {
-    const email = req.user?.email?.toLowerCase();
-    if (!email) return res.status(403).json({ error: 'Authenticated email required.' });
-
-    let list = [];
-    try {
-      list = await db.select().from(projects).where(eq(projects.status, 'published'));
-    } catch (e) {
-      list = [];
-    }
-
-    let milestones = [];
-    try {
-      milestones = await db.select().from(projectMilestones).where(eq(projectMilestones.clientEmail, email));
-    } catch (e) {}
-
-    res.json({
-      projects: list,
-      milestones
-    });
-  } catch (error) {
-    res.status(500).json({ error: 'Failed to retrieve client projects' });
-  }
-});
-
-app.get('/api/portal/tasks', requireAuth, async (req, res) => {
-  try {
-    const email = req.user?.email?.toLowerCase();
-    const uid = req.user?.uid;
-    if (!email) return res.status(403).json({ error: 'Authenticated identity required.' });
-
-    const clientTasks = portalStore.tasks.filter(t => 
-      t.isClientVisible === true && 
-      (!t.clientEmail || t.clientEmail === email || t.clientId === uid)
-    );
-
-    res.json(clientTasks);
-  } catch (error) {
-    res.status(500).json({ error: 'Failed to load client tasks' });
-  }
-});
-
-app.get('/api/portal/payments', requireAuth, async (req, res) => {
-  try {
-    const email = req.user?.email?.toLowerCase();
-    if (!email) return res.status(403).json({ error: 'Authenticated email required.' });
-
-    const clientPayments = portalStore.payments.filter(p => p.clientEmail === email);
-    res.json(clientPayments);
-  } catch (error) {
-    res.status(500).json({ error: 'Failed to load client payment history' });
-  }
-});
-
-app.post('/api/portal/payments/reference', requireAuth, async (req, res) => {
-  try {
-    const email = req.user?.email?.toLowerCase();
-    const { invoiceNumber, amountInr, referenceNumber, paymentMethod, notes } = req.body;
-    if (!invoiceNumber || !amountInr || !referenceNumber) {
-      return res.status(400).json({ error: 'Invoice number, amount, and reference number/UTR are required.' });
-    }
-
-    const paymentId = `PAY-REF-${Date.now().toString().slice(-4)}`;
-    const submission = {
-      id: paymentId,
-      invoiceNumber: invoiceNumber.trim(),
-      clientEmail: email,
-      amountInr: Number(amountInr),
-      method: paymentMethod || 'UPI / Bank Transfer',
-      referenceNumber: referenceNumber.trim(),
-      status: 'PENDING_VERIFICATION',
-      notes: notes || '',
-      date: new Date().toISOString().split('T')[0],
-      createdAt: new Date().toISOString()
-    };
-
-    portalStore.payments.push(submission);
-    res.status(201).json({
-      success: true,
-      message: 'Payment reference submitted successfully. Our accounts team will verify and update your invoice.',
-      payment: submission
-    });
-  } catch (error) {
-    res.status(500).json({ error: 'Failed to submit payment reference' });
-  }
-});
-
-app.get('/api/portal/profile', requireAuth, async (req, res) => {
-  try {
-    const email = req.user?.email?.toLowerCase();
-    const client = portalStore.clients.find(c => c.email === email);
-    res.json({
-      uid: req.user?.uid,
-      email: req.user?.email,
-      name: client?.name || req.user?.name || req.user?.email?.split('@')[0],
-      companyName: client?.companyName || 'Enterprise Partner',
-      phone: client?.phone || '',
-      address: client?.address || '',
-      role: req.user?.role || 'CLIENT',
-      assignedManager: client?.assignedManager || 'Annuncio (Lead Architect)'
-    });
-  } catch (error) {
-    res.status(500).json({ error: 'Failed to fetch client profile' });
-  }
-});
-
-app.patch('/api/portal/profile', requireAuth, async (req, res) => {
-  try {
-    const email = req.user?.email?.toLowerCase();
-    const { name, phone, companyName, address } = req.body;
-
-    let client = portalStore.clients.find(c => c.email === email);
-    if (!client) {
-      client = {
-        id: `CLI-${Date.now().toString().slice(-4)}`,
-        uid: req.user?.uid,
-        email,
-        name: name || '',
-        phone: phone || '',
-        companyName: companyName || '',
-        address: address || '',
-        status: 'ACTIVE',
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString()
-      };
-      portalStore.clients.push(client);
-    } else {
-      if (name) client.name = name.trim();
-      if (phone) client.phone = phone.trim();
-      if (companyName) client.companyName = companyName.trim();
-      if (address) client.address = address.trim();
-      client.updatedAt = new Date().toISOString();
-    }
-
-    res.json({ success: true, profile: client });
-  } catch (error) {
-    res.status(500).json({ error: 'Failed to update client profile' });
-  }
-});
-
-app.get('/api/portal/notifications', requireAuth, async (req, res) => {
-  try {
-    const items = [
-      {
-        id: 'NOTIF-1',
-        title: 'Project Sprint 4 In Progress',
-        message: 'Milestone build deliverables updated by engineering team.',
-        read: false,
-        timestamp: new Date().toISOString()
-      },
-      {
-        id: 'NOTIF-2',
-        title: 'Enterprise Architecture Support Online',
-        message: 'Your dedicated SLA response channel is operational (< 15 min guarantee).',
-        read: true,
-        timestamp: new Date(Date.now() - 86400000).toISOString()
-      }
-    ];
-    res.json(items);
-  } catch (error) {
-    res.status(500).json({ error: 'Failed to load notifications' });
-  }
-});
-
-// ==========================================
 // 3. STATIC FILES & FALLBACK
 // ==========================================
 
@@ -2241,12 +1970,7 @@ const servePage = (file) => (req, res) => {
 };
 
 // Explicit HTML Page Routes
-app.get('/login', servePage('login.html'));
-app.get('/signup', servePage('signup.html'));
 app.get('/forgot-password', servePage('forgot-password.html'));
-app.get('/profile', servePage('profile.html'));
-app.get('/portal', servePage('dashboard.html'));
-app.get('/dashboard', servePage('dashboard.html'));
 app.get('/admin/dashboard', servePage('admin.html'));
 app.get('/admin/clients', servePage('admin.html'));
 app.get('/admin/leads', servePage('admin.html'));
