@@ -195,6 +195,25 @@ test('SEO build publishes the three new service landing pages with local canonic
 
 test('SEO structured data includes the business location and service identity without review claims', () => {
   const homepage = read('./public/index.html');
+  const jsonLdBlocks = [...homepage.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  const org = jsonLdBlocks.find((b) => Array.isArray(b['@type']) && b['@type'].includes('Organization'));
+  const site = jsonLdBlocks.find((b) => b['@type'] === 'WebSite');
+
+  assert.ok(org, 'Homepage should include standalone Organization JSON-LD block');
+  assert.equal(org.name, 'ANVION IT SERVICES');
+  assert.deepEqual(org.alternateName, ['Anvion', 'Anvion IT Services']);
+  assert.equal(org.url, 'https://www.anvionitservices.in/');
+  assert.equal(org.logo, 'https://www.anvionitservices.in/images/logo.png');
+  assert.deepEqual(org.sameAs, [
+    'https://www.linkedin.com/in/anvion-it-services-1912163a8',
+    'https://www.instagram.com/anvion_it_services',
+    'https://github.com/annuncio8427/Anvion-IT-Services',
+  ]);
+  assert.ok(site, 'Homepage should include standalone WebSite JSON-LD block');
+  assert.equal(site.name, 'ANVION IT SERVICES');
+  assert.equal(site.alternateName, 'Anvion');
+  assert.equal(site.url, 'https://www.anvionitservices.in/');
+
   assert.ok(homepage.includes('"ProfessionalService"'));
   assert.ok(homepage.includes('Karungal'));
   assert.ok(homepage.includes('629178'));

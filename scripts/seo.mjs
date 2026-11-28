@@ -147,11 +147,113 @@ const escapeHtml = (value) => String(value)
 
 const escapeJsonForHtml = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
 
+function buildOrganizationSchema(metadata, siteUrl, organizationId) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': ['Organization', 'ProfessionalService'],
+    '@id': organizationId,
+    name: 'ANVION IT SERVICES',
+    alternateName: ['Anvion', 'Anvion IT Services'],
+    legalName: 'ANVION IT SERVICES',
+    url: siteUrl + '/',
+    logo: siteUrl + '/images/logo.png',
+    image: siteUrl + '/images/logo.png',
+    sameAs: [
+      'https://www.linkedin.com/in/anvion-it-services-1912163a8',
+      'https://www.instagram.com/anvion_it_services',
+      'https://github.com/annuncio8427/Anvion-IT-Services',
+    ],
+    email: 'anvionitservices@gmail.com',
+    telephone: '+91 9150270802',
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        telephone: '+91 9150270802',
+        email: 'anvionitservices@gmail.com',
+        contactType: 'customer enquiries',
+        areaServed: 'IN',
+        availableLanguage: ['English', 'Tamil'],
+      },
+      {
+        '@type': 'ContactPoint',
+        telephone: '+91 8438464047',
+        contactType: 'customer enquiries',
+        areaServed: 'IN',
+        availableLanguage: ['English', 'Tamil'],
+      },
+      {
+        '@type': 'ContactPoint',
+        telephone: '+91 9042836927',
+        contactType: 'customer enquiries',
+        areaServed: 'IN',
+        availableLanguage: ['English', 'Tamil'],
+      },
+    ],
+    description: metadata.description,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Door No. 7-69D, Maria Rose Franco, Mangantruvillai, Mangalakuntu, Vilavancode PO',
+      addressLocality: 'Karungal',
+      addressRegion: 'Tamil Nadu',
+      postalCode: '629178',
+      addressCountry: 'IN',
+    },
+    areaServed: [
+      { '@type': 'AdministrativeArea', name: 'Kanyakumari district' },
+      { '@type': 'City', name: 'Nagercoil' },
+      { '@type': 'AdministrativeArea', name: 'Tirunelveli district' },
+      { '@type': 'AdministrativeArea', name: 'Tenkasi district' },
+      { '@type': 'State', name: 'Tamil Nadu' },
+      { '@type': 'Country', name: 'India' },
+    ],
+    identifier: {
+      '@type': 'PropertyValue',
+      name: 'Udyam Registration Number',
+      value: 'UDYAM-TN-09-0098980',
+    },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'IT and Digital Services',
+      itemListElement: [
+        { '@type': 'OfferCatalog', name: 'Website and Web Application Development' },
+        { '@type': 'OfferCatalog', name: 'Flutter Mobile App Development' },
+        { '@type': 'OfferCatalog', name: 'Custom Desktop Software Development' },
+        { '@type': 'OfferCatalog', name: 'Digital Marketing and SEO' },
+        { '@type': 'OfferCatalog', name: 'Branding and UI/UX Design' },
+        { '@type': 'OfferCatalog', name: 'IT Consulting and Solution Architecture' },
+      ],
+    },
+    knowsAbout: [
+      'Website development',
+      'Mobile application development',
+      'Custom desktop software',
+      'Digital marketing and search engine optimization',
+      'Brand identity and UI/UX design',
+      'AI and workflow automation',
+      'Cloud and backend development',
+      'IT consulting',
+    ],
+  };
+}
+
+function buildWebSiteSchema(siteUrl, websiteId, organizationId) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': websiteId,
+    url: siteUrl + '/',
+    name: 'ANVION IT SERVICES',
+    alternateName: 'Anvion',
+    publisher: { '@id': organizationId },
+    inLanguage: 'en-IN',
+  };
+}
+
 function buildStructuredData(file, metadata, canonical, siteUrl) {
   const organizationId = siteUrl + '/#organization';
   const websiteId = siteUrl + '/#website';
   const isHome = file === 'index.html';
-  const graph = [{
+  const webPage = {
     '@type': 'WebPage',
     '@id': canonical + '#webpage',
     url: canonical,
@@ -160,101 +262,17 @@ function buildStructuredData(file, metadata, canonical, siteUrl) {
     inLanguage: 'en-IN',
     isPartOf: { '@id': websiteId },
     publisher: { '@id': organizationId },
-  }];
+  };
 
   if (isHome) {
-    graph.push({
-      '@type': ['Organization', 'ProfessionalService'],
-      '@id': organizationId,
-      name: 'ANVION IT SERVICES',
-      legalName: 'ANVION IT SERVICES',
-      url: siteUrl + '/',
-      email: 'anvionitservices@gmail.com',
-      telephone: '+91 9150270802',
-      contactPoint: [
-        {
-          '@type': 'ContactPoint',
-          telephone: '+91 9150270802',
-          email: 'anvionitservices@gmail.com',
-          contactType: 'customer enquiries',
-          areaServed: 'IN',
-          availableLanguage: ['English', 'Tamil'],
-        },
-        {
-          '@type': 'ContactPoint',
-          telephone: '+91 8438464047',
-          contactType: 'customer enquiries',
-          areaServed: 'IN',
-          availableLanguage: ['English', 'Tamil'],
-        },
-        {
-          '@type': 'ContactPoint',
-          telephone: '+91 9042836927',
-          contactType: 'customer enquiries',
-          areaServed: 'IN',
-          availableLanguage: ['English', 'Tamil'],
-        },
-      ],
-      logo: {
-        '@type': 'ImageObject',
-        url: siteUrl + '/images/logo.png',
-      },
-      image: siteUrl + '/images/logo.png',
-      description: metadata.description,
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: 'Door No. 7-69D, Maria Rose Franco, Mangantruvillai, Mangalakuntu, Vilavancode PO',
-        addressLocality: 'Karungal',
-        addressRegion: 'Tamil Nadu',
-        postalCode: '629178',
-        addressCountry: 'IN',
-      },
-      areaServed: [
-        { '@type': 'AdministrativeArea', name: 'Kanyakumari district' },
-        { '@type': 'City', name: 'Nagercoil' },
-        { '@type': 'AdministrativeArea', name: 'Tirunelveli district' },
-        { '@type': 'AdministrativeArea', name: 'Tenkasi district' },
-        { '@type': 'State', name: 'Tamil Nadu' },
-        { '@type': 'Country', name: 'India' },
-      ],
-      identifier: {
-        '@type': 'PropertyValue',
-        name: 'Udyam Registration Number',
-        value: 'UDYAM-TN-09-0098980',
-      },
-      hasOfferCatalog: {
-        '@type': 'OfferCatalog',
-        name: 'IT and Digital Services',
-        itemListElement: [
-          { '@type': 'OfferCatalog', name: 'Website and Web Application Development' },
-          { '@type': 'OfferCatalog', name: 'Flutter Mobile App Development' },
-          { '@type': 'OfferCatalog', name: 'Custom Desktop Software Development' },
-          { '@type': 'OfferCatalog', name: 'Digital Marketing and SEO' },
-          { '@type': 'OfferCatalog', name: 'Branding and UI/UX Design' },
-          { '@type': 'OfferCatalog', name: 'IT Consulting and Solution Architecture' },
-        ],
-      },
-      knowsAbout: [
-        'Website development',
-        'Mobile application development',
-        'Custom desktop software',
-        'Digital marketing and search engine optimization',
-        'Brand identity and UI/UX design',
-        'AI and workflow automation',
-        'Cloud and backend development',
-        'IT consulting',
-      ],
-    });
-    graph.push({
-      '@type': 'WebSite',
-      '@id': websiteId,
-      url: siteUrl + '/',
-      name: 'ANVION IT SERVICES',
-      alternateName: 'ANVION',
-      publisher: { '@id': organizationId },
-      inLanguage: 'en-IN',
-    });
+    return [
+      buildOrganizationSchema(metadata, siteUrl, organizationId),
+      buildWebSiteSchema(siteUrl, websiteId, organizationId),
+      { '@context': 'https://schema.org', ...webPage },
+    ];
   }
+
+  const graph = [webPage];
 
   if (metadata.service) {
     graph.push({
@@ -282,17 +300,15 @@ function buildStructuredData(file, metadata, canonical, siteUrl) {
     });
   }
 
-  if (!isHome) {
-    graph.push({
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl + '/' },
-        { '@type': 'ListItem', position: 2, name: metadata.title, item: canonical },
-      ],
-    });
-  }
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl + '/' },
+      { '@type': 'ListItem', position: 2, name: metadata.title, item: canonical },
+    ],
+  });
 
-  return { '@context': 'https://schema.org', '@graph': graph };
+  return [{ '@context': 'https://schema.org', '@graph': graph }];
 }
 function applyPageSeo(publicDir, siteUrl, file, metadata) {
   const target = path.join(publicDir, file);
@@ -339,7 +355,9 @@ function applyPageSeo(publicDir, siteUrl, file, metadata) {
     '<meta name="twitter:title" content="' + escapeHtml(metadata.title) + '">',
     '<meta name="twitter:description" content="' + escapeHtml(metadata.description) + '">',
     '<meta name="theme-color" content="#0d0e12">',
-    '<script type="application/ld+json">' + escapeJsonForHtml(buildStructuredData(file, metadata, canonical, siteUrl)) + '</script>',
+    ...buildStructuredData(file, metadata, canonical, siteUrl).map(
+      (schema) => '<script type="application/ld+json">' + escapeJsonForHtml(schema) + '</script>'
+    ),
   ].join('\n');
 
   if (/<title\b[^>]*>[\s\S]*?<\/title>/i.test(html)) {
