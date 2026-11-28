@@ -1859,24 +1859,58 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           </blockquote>
 
-              <div class="w-9 h-9 rounded-full bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center font-bold text-cyan-400 text-xs">
+        </div>
 
-                SF
-
+        <!-- Google Business Profile Reviews Integration -->
+        <div id="googleReviewsSection" class="mt-10 pt-8 border-t border-white/10">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center shadow-sm shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                  <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+                  <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+                  <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+                </svg>
               </div>
-
               <div>
-
-                <p class="text-white text-xs font-bold">Startup Founder</p>
-
-                <p class="text-[10px] text-neutral-400">Mobile Product Ecosystem</p>
-
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-display font-bold text-base sm:text-lg text-white">Google Business Profile Reviews</h3>
+                  <span id="gbpRatingBadge" class="hidden text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30"></span>
+                </div>
+                <p class="text-xs text-neutral-400">Verified reviews synced directly from ANVION IT SERVICES on Google.</p>
               </div>
+            </div>
 
-            </footer>
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="https://share.google/EISNUuvcmOfdXeBbe" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 hover:border-brand-blue/50 text-xs font-semibold text-white transition-all inline-flex items-center gap-1.5">
+                <span>View Reviews on Google</span>
+                <span class="material-symbols-outlined text-xs">open_in_new</span>
+              </a>
+              <a href="https://share.google/EISNUuvcmOfdXeBbe" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-brand-blue hover:bg-brand-blue-hover text-xs font-bold text-white shadow-md shadow-brand-blue/30 transition-all inline-flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-sm">rate_review</span>
+                <span>Write a Review</span>
+              </a>
+            </div>
+          </div>
 
-          </blockquote>
+          <!-- Dynamic Live Google Reviews Grid (Populated via /api/google-reviews when GOOGLE_PLACES_API_KEY & GOOGLE_PLACE_ID are configured) -->
+          <div id="googleReviewsGrid" class="hidden grid grid-cols-1 md:grid-cols-3 gap-6 mt-6"></div>
 
+          <!-- Direct Google Profile Card (Displayed when live API credentials are not yet configured) -->
+          <div id="googleReviewsConnectNotice" class="mt-6 tech-border rounded-2xl p-6 bg-surface/80 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start sm:items-center gap-3.5">
+              <span class="material-symbols-outlined text-brand-blue text-2xl shrink-0">verified_user</span>
+              <div>
+                <p class="text-sm font-bold text-white">Verified on Google Business Profile</p>
+                <p class="text-xs text-neutral-400 mt-0.5">Read verified client reviews, check office hours in Karungal, or share your project experience on Google.</p>
+              </div>
+            </div>
+            <a href="https://share.google/EISNUuvcmOfdXeBbe" target="_blank" rel="noopener noreferrer" class="text-xs font-mono font-bold text-brand-blue hover:text-white transition-colors inline-flex items-center gap-1.5 shrink-0">
+              <span>Open Google Reviews</span>
+              <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </a>
+          </div>
         </div>
 
       </div>
@@ -2381,6 +2415,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </script>
 
   <script src="js/navbar.js"></script>
+  <script src="/js/google-reviews.js" defer></script>
 
   <!-- Universal ANVION AI Assistant & WhatsApp Suite -->
   <script src="js/anvion-ai.js"></script>

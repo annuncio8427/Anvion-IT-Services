@@ -259,6 +259,9 @@ test('Homepage uses local project imagery and links to dedicated marketing and d
   assert.ok(homepage.includes('https://www.linkedin.com/in/anvion-it-services-1912163a8'));
   assert.ok(homepage.includes('https://www.instagram.com/anvion_it_services'));
   assert.ok(homepage.includes('https://share.google/EISNUuvcmOfdXeBbe'));
+  assert.ok(homepage.includes('googleReviewsSection'));
+  assert.ok(homepage.includes('/js/google-reviews.js'));
+  assert.ok(!homepage.includes('Startup Founder'), 'Orphan testimonial footer fragment should be removed');
   const contactHtml = read('./public/contact.html');
   assert.ok(contactHtml.includes('https://www.linkedin.com/in/anvion-it-services-1912163a8'));
   assert.ok(contactHtml.includes('https://www.instagram.com/anvion_it_services'));
@@ -358,6 +361,12 @@ test('Express backend starts in Vercel mode and answers the health endpoint', as
     assert.equal(response.status, 200);
     assert.equal(payload.status, 'healthy');
     assert.ok(payload.timestamp);
+
+    const reviewsRes = await fetch('http://127.0.0.1:' + address.port + '/api/google-reviews');
+    const reviewsPayload = await reviewsRes.json();
+    assert.equal(reviewsRes.status, 200);
+    assert.equal(reviewsPayload.profileUrl, 'https://share.google/EISNUuvcmOfdXeBbe');
+    assert.ok(Array.isArray(reviewsPayload.reviews));
   } finally {
     await new Promise((resolve, reject) => {
       serverInstance.close((error) => error ? reject(error) : resolve());

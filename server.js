@@ -891,6 +891,123 @@ app.get('/api/blog-posts/:slug', async (req, res) => {
   }
 });
 
+// ==========================================
+// GOOGLE BUSINESS PROFILE REVIEWS API
+// ==========================================
+
+const GOOGLE_BUSINESS_PROFILE_URL = 'https://share.google/EISNUuvcmOfdXeBbe';
+const GOOGLE_REVIEWS_CACHE_TTL_MS = 6 * 60 * 60 * 1000;
+let googleReviewsCache = { payload: null, expiresAt: 0 };
+
+function normalizeGoogleReviewsV1(data) {
+  const reviews = Array.isArray(data?.reviews)
+    ? data.reviews.map((r) => ({
+        authorName: r?.authorAttribution?.displayName || 'Google Reviewer',
+        authorPhotoUri: r?.authorAttribution?.photoUri || '',
+        authorUri: r?.authorAttribution?.uri || '',
+        rating: Number(r?.rating) || 5,
+        relativeTime: r?.relativePublishTimeDescription || '',
+        text: r?.text?.text || r?.originalText?.text || '',
+        publishTime: r?.publishTime || '',
+      }))
+    : [];
+
+  return {
+    configured: true,
+    profileUrl: data?.googleMapsUri || GOOGLE_BUSINESS_PROFILE_URL,
+    businessName: data?.displayName?.text || 'ANVION IT SERVICES',
+    rating: typeof data?.rating === 'number' ? data.rating : null,
+    totalReviews: typeof data?.userRatingCount === 'number' ? data.userRatingCount : reviews.length,
+    reviews,
+  };
+}
+
+function normalizeGoogleReviewsLegacy(result) {
+  const reviews = Array.isArray(result?.reviews)
+    ? result.reviews.map((r) => ({
+        authorName: r?.author_name || 'Google Reviewer',
+        authorPhotoUri: r?.profile_photo_url || '',
+        authorUri: r?.author_url || '',
+        rating: Number(r?.rating) || 5,
+        relativeTime: r?.relative_time_description || '',
+        text: r?.text || '',
+        publishTime: r?.time ? new Date(r.time * 1000).toISOString() : '',
+      }))
+    : [];
+
+  return {
+    configured: true,
+    profileUrl: result?.url || GOOGLE_BUSINESS_PROFILE_URL,
+    businessName: result?.name || 'ANVION IT SERVICES',
+    rating: typeof result?.rating === 'number' ? result.rating : null,
+    totalReviews: typeof result?.user_ratings_total === 'number' ? result.user_ratings_total : reviews.length,
+    reviews,
+  };
+}
+
+async function fetchGooglePlaceReviews(apiKey, placeId) {
+  const v1Response = await fetch(`https://places.googleapis.com/v1/places/${encodeURIComponent(placeId)}`, {
+    headers: {
+      'X-Goog-Api-Key': apiKey,
+      'X-Goog-FieldMask': 'displayName,rating,userRatingCount,reviews,googleMapsUri',
+    },
+  });
+
+  if (v1Response.ok) {
+    return normalizeGoogleReviewsV1(await v1Response.json());
+  }
+
+  const legacyUrl = `https://maps.googleapis.com/maps/api/place/details/json?place_id=${encodeURIComponent(placeId)}&fields=name,rating,user_ratings_total,reviews,url&reviews_sort=newest&key=${encodeURIComponent(apiKey)}`;
+  const legacyResponse = await fetch(legacyUrl);
+  if (!legacyResponse.ok) {
+    throw new Error(`Google Places API responded with status ${legacyResponse.status}`);
+  }
+  const legacyData = await legacyResponse.json();
+  if (legacyData?.status && legacyData.status !== 'OK') {
+    throw new Error(legacyData.error_message || `Google Places API status: ${legacyData.status}`);
+  }
+  return normalizeGoogleReviewsLegacy(legacyData?.result || {});
+}
+
+app.get('/api/google-reviews', async (req, res) => {
+  const apiKey = (process.env.GOOGLE_PLACES_API_KEY || process.env.GOOGLE_MAPS_API_KEY || '').trim();
+  const placeId = (process.env.GOOGLE_PLACE_ID || '').trim();
+
+  if (!apiKey || !placeId) {
+    return res.json({
+      configured: false,
+      profileUrl: GOOGLE_BUSINESS_PROFILE_URL,
+      rating: null,
+      totalReviews: 0,
+      reviews: [],
+    });
+  }
+
+  const now = Date.now();
+  if (googleReviewsCache.payload && googleReviewsCache.expiresAt > now) {
+    return res.json(googleReviewsCache.payload);
+  }
+
+  try {
+    const payload = await fetchGooglePlaceReviews(apiKey, placeId);
+    googleReviewsCache = {
+      payload,
+      expiresAt: now + GOOGLE_REVIEWS_CACHE_TTL_MS,
+    };
+    return res.json(payload);
+  } catch (error) {
+    console.warn('[Google Reviews API] Fallback notice:', error.message);
+    return res.json({
+      configured: true,
+      unavailable: true,
+      profileUrl: GOOGLE_BUSINESS_PROFILE_URL,
+      rating: null,
+      totalReviews: 0,
+      reviews: [],
+    });
+  }
+});
+
 // Endpoint: Client-Safe Firebase Config
 app.get('/api/firebase-config', (req, res) => {
   const configPath = path.join(publicDir, 'firebase-applet-config.json');
