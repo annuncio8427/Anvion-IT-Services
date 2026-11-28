@@ -6,7 +6,7 @@ Write-Host ""
 Write-Host "Starting local server with full API & Authentication support..." -ForegroundColor Yellow
 
 $port = 3000
-$url = "http://localhost:$port/login"
+$url = "http://localhost:$port/"
 
 # Check Node.js
 $hasNode = Get-Command node -ErrorAction SilentlyContinue
@@ -20,8 +20,8 @@ if ($hasNode) {
 # Fallback: Python
 $hasPython = Get-Command python -ErrorAction SilentlyContinue
 if ($hasPython) {
-    Write-Host "[WARN] Node.js not found. Starting Python server at $url.html ..." -ForegroundColor Yellow
-    Start-Process "http://localhost:$port/login.html"
+    Write-Host "[WARN] Node.js not found. Starting Python server at $url ..." -ForegroundColor Yellow
+    Start-Process $url
     python -m http.server $port
     exit
 }
@@ -29,8 +29,8 @@ if ($hasPython) {
 # Fallback: npx
 $hasNpx = Get-Command npx -ErrorAction SilentlyContinue
 if ($hasNpx) {
-    Write-Host "[OK] npx detected. Starting server at $url.html ..." -ForegroundColor Green
-    Start-Process "http://localhost:$port/login.html"
+    Write-Host "[OK] npx detected. Starting server at $url ..." -ForegroundColor Green
+    Start-Process $url
     npx -y serve -l $port .
     exit
 }

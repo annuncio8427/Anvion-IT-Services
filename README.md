@@ -82,11 +82,11 @@ The production build runs `scripts/seo.mjs` after copying the public HTML and br
 - JSON-LD structured data for the website, organization, services and breadcrumbs.
 - `/sitemap.xml` for the public content pages.
 - `/robots.txt` pointing crawlers to the sitemap.
-- `noindex,nofollow` directives for admin, login, signup, password-reset and profile pages.
+- `noindex,nofollow` directives for admin and password-reset pages.
 
-The default canonical site URL is `https://anvion-it-services.vercel.app`. When the custom domain is connected to Vercel and serving the production site, set `SITE_URL` in the Vercel production environment to the preferred canonical URL (for example, `https://www.anvionitservices.com`) and redeploy. Do not set the canonical URL to a domain that is not yet connected and live.
+The production canonical site URL is `https://www.anvionitservices.in/`. Traffic to `anvion-it-services.vercel.app` is permanently redirected (301) to `https://www.anvionitservices.in/` via `vercel.json`. If deploying to a different environment, `SITE_URL` overrides non-production SEO output, while production builds strictly canonicalize to `https://www.anvionitservices.in/`.
 
-After deployment, submit `https://YOUR-CANONICAL-DOMAIN/sitemap.xml` in Google Search Console and verify the domain there. SEO metadata helps search engines understand pages; it does not guarantee indexing or a particular ranking.
+After deployment, submit `https://www.anvionitservices.in/sitemap.xml` in Google Search Console and verify the domain there. SEO metadata helps search engines understand pages; it does not guarantee indexing or a particular ranking.
 
 
 ## Vercel production routing

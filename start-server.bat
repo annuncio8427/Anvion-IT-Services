@@ -13,8 +13,8 @@ echo.
 where node >nul 2>nul
 if %errorlevel% equ 0 (
     echo [OK] Node.js detected. Starting ANVION Full-Stack Server at http://localhost:3000 ...
-    echo Opening browser at http://localhost:3000/login ...
-    start http://localhost:3000/login
+    echo Opening browser at http://localhost:3000/ ...
+    start http://localhost:3000/
     node server.js
     goto end
 )
@@ -24,7 +24,7 @@ where python >nul 2>nul
 if %errorlevel% equ 0 (
     echo [WARN] Node.js not found. Falling back to Python static server at http://localhost:3000 ...
     echo Opening browser automatically...
-    start http://localhost:3000/login.html
+    start http://localhost:3000/
     python -m http.server 3000
     goto end
 )
@@ -33,7 +33,7 @@ if %errorlevel% equ 0 (
 where npx >nul 2>nul
 if %errorlevel% equ 0 (
     echo [OK] npx detected. Starting server at http://localhost:3000 ...
-    start http://localhost:3000/login.html
+    start http://localhost:3000/
     npx -y serve -l 3000 .
     goto end
 )
