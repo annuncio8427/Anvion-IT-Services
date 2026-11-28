@@ -1,5 +1,18 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "anvion-it-services.vercel.app"
+        }
+      ],
+      "destination": "https://www.anvionitservices.in/$1",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/css/(.*)",

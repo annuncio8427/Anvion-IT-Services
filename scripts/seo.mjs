@@ -3,8 +3,8 @@ import path from 'node:path';
 
 export const SEO_PAGES = {
   'index.html': {
-    title: "Web & App Development in Kanyakumari | ANVION",
-    description: "Build business websites, Flutter apps and custom software with ANVION IT SERVICES in Kanyakumari, Nagercoil and across Tamil Nadu.",
+    title: "ANVION IT SERVICES | Web, App & Software Development in Kanyakumari",
+    description: "ANVION IT SERVICES is a Govt. of India MSME registered software company in Kanyakumari, Tamil Nadu specializing in web, mobile, and custom desktop development.",
   },
   'about.html': {
     title: "About ANVION IT SERVICES | Karungal, Kanyakumari",
@@ -335,6 +335,7 @@ function applyPageSeo(publicDir, siteUrl, file, metadata) {
     '<meta property="og:image:alt" content="ANVION IT SERVICES logo">',
     '<meta name="twitter:image" content="' + escapeHtml(siteUrl + '/images/logo.png') + '">',
     '<meta name="twitter:card" content="summary_large_image">',
+    '<meta name="twitter:url" content="' + escapeHtml(canonical) + '">',
     '<meta name="twitter:title" content="' + escapeHtml(metadata.title) + '">',
     '<meta name="twitter:description" content="' + escapeHtml(metadata.description) + '">',
     '<meta name="theme-color" content="#0d0e12">',

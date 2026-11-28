@@ -124,6 +124,15 @@ test('Vercel uses one Express application and serves public assets through its C
 
 
 test('SEO build generates unique titles, descriptions, canonical URLs and social metadata', () => {
+  const homepage = read('./public/index.html');
+  assert.ok(homepage.includes('<title>ANVION IT SERVICES | Web, App &amp; Software Development in Kanyakumari</title>'));
+  assert.ok(homepage.includes('<meta name="description" content="ANVION IT SERVICES is a Govt. of India MSME registered software company in Kanyakumari, Tamil Nadu specializing in web, mobile, and custom desktop development.">'));
+  assert.ok(homepage.includes('<link rel="canonical" href="https://www.anvionitservices.in/">'));
+  assert.ok(homepage.includes('<meta property="og:site_name" content="ANVION IT SERVICES">'));
+  assert.ok(homepage.includes('<meta property="og:url" content="https://www.anvionitservices.in/">'));
+  assert.ok(homepage.includes('<meta name="twitter:url" content="https://www.anvionitservices.in/">'));
+  assert.ok(homepage.includes('<strong>ANVION IT SERVICES</strong>'));
+
   for (const file of [
     'index.html',
     'about.html',
@@ -282,6 +291,13 @@ test('SEO generator only maps public pages and builds accurate organization/serv
 test('Vercel serves public pages statically and sends API paths to the catch-all function', () => {
   assert.equal(vercelConfig.outputDirectory, 'public');
   assert.equal(vercelConfig.buildCommand, 'npm run build');
+  assert.ok(Array.isArray(vercelConfig.redirects) && vercelConfig.redirects.some((r) => (
+    r.source === '/(.*)' &&
+    r.destination === 'https://www.anvionitservices.in/$1' &&
+    r.permanent === true &&
+    r.has?.[0]?.type === 'host' &&
+    r.has?.[0]?.value === 'anvion-it-services.vercel.app'
+  )));
   assert.ok(existsSync(new URL('./api/[...path].js', import.meta.url)));
   assert.ok(prepareScript.includes("const output = path.join(root, 'public')"));
   assert.ok(server.includes("app.get('/api/health'"));
