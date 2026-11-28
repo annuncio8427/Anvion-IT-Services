@@ -255,6 +255,11 @@ test('Homepage uses local project imagery and links to dedicated marketing and d
   assert.ok(homepage.includes('Website, Mobile App'));
   assert.ok(!homepage.includes('marquee-track'), 'Homepage should use static Featured Client Impact cards rather than a repeating marquee');
   assert.ok(homepage.includes('Featured Client Impact'));
+  assert.ok(homepage.includes('https://www.linkedin.com/in/anvion-it-services-1912163a8'));
+  assert.ok(homepage.includes('https://www.instagram.com/anvion_it_services'));
+  const contactHtml = read('./public/contact.html');
+  assert.ok(contactHtml.includes('https://www.linkedin.com/in/anvion-it-services-1912163a8'));
+  assert.ok(contactHtml.includes('https://www.instagram.com/anvion_it_services'));
 });
 
 test('Lead conversion event only follows successful backend form responses', () => {
