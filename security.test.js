@@ -225,6 +225,8 @@ test('Homepage uses local project imagery and links to dedicated marketing and d
   assert.ok(homepage.includes('href="/digital-marketing"'));
   assert.ok(homepage.includes('href="/branding-ui-ux"'));
   assert.ok(homepage.includes('Website, Mobile App'));
+  assert.ok(!homepage.includes('marquee-track'), 'Homepage should use static Featured Client Impact cards rather than a repeating marquee');
+  assert.ok(homepage.includes('Featured Client Impact'));
 });
 
 test('Lead conversion event only follows successful backend form responses', () => {
