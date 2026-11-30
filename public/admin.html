@@ -3088,7 +3088,7 @@
         grid.innerHTML = cachedMedia.map(m => `
           <div class="group relative bg-surface-card border border-surface-border rounded-xl overflow-hidden p-2 flex flex-col justify-between hover:border-brand-blue/50 transition-all">
             <div class="h-28 w-full rounded-lg bg-black/50 overflow-hidden flex items-center justify-center">
-              <img src="${m.url}" alt="${m.name || 'Media Asset'}" class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'40\\' height=\\'40\\' fill=\\'%23666\\' viewBox=\\'0 0 24 24\\' decoding="async"><path d=\\'M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z\\'/></svg>'"/>
+              <img src="${m.url}" alt="${m.name || 'Media Asset'}" class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'40\\' height=\\'40\\' fill=\\'%23666\\' viewBox=\\'0 0 24 24\\' decoding="async" loading="lazy"><path d=\\'M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z\\'/></svg>'"/>
             </div>
             <div class="mt-2 space-y-1">
               <p class="text-[11px] font-bold text-white truncate" title="${m.name}">${m.name}</p>

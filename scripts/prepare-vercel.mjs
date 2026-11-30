@@ -14,7 +14,7 @@ for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
   if (!entry.isFile()) continue;
   const extension = path.extname(entry.name).toLowerCase();
   const isPublicPage = ['.html', '.htm'].includes(extension);
-  const isPublicMetadata = ['metadata.json', 'firebase-applet-config.json', 'site.webmanifest'].includes(entry.name);
+  const isPublicMetadata = ['metadata.json', 'firebase-applet-config.json', 'site.webmanifest', 'llms.txt'].includes(entry.name);
   const isPublicAsset = ['.css', '.svg', '.png', '.jpg', '.jpeg', '.webp', '.gif', '.ico', '.woff', '.woff2'].includes(extension);
   if (isPublicPage || isPublicMetadata || isPublicAsset) {
     fs.copyFileSync(path.join(root, entry.name), path.join(output, entry.name));
@@ -22,7 +22,7 @@ for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
 }
 
 // Copy only browser-facing assets. Private scripts and server sources are excluded.
-for (const directory of ['images', 'js', 'admin']) {
+for (const directory of ['images', 'js', 'admin', 'solutions']) {
   const source = path.join(root, directory);
   if (fs.existsSync(source) && fs.statSync(source).isDirectory()) {
     fs.cpSync(source, path.join(output, directory), { recursive: true });
@@ -98,12 +98,8 @@ function injectGoogleTagManager(directory) {
       throw new Error('Cannot inject Google Tag Manager: missing head or body in ' + relativePath);
     }
 
-    const headSnippet = `<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','${GTM_ID}');</script>
+    const headSnippet = `<!-- Google Tag Manager (interaction/idle-deferred to protect mobile TTI/TBT) -->
+<script>window.dataLayer=window.dataLayer||[];(function(){var loaded=false;function loadGtm(){if(loaded)return;loaded=true;(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');}['pointerdown','keydown','touchstart','scroll'].forEach(function(ev){window.addEventListener(ev,loadGtm,{once:true,passive:true});});window.addEventListener('load',function(){setTimeout(loadGtm,4500);},{once:true});})();</script>
 <!-- End Google Tag Manager -->`;
 
     const bodySnippet = `<!-- Google Tag Manager (noscript) -->
@@ -121,6 +117,58 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 const googleTagManagerPages = injectGoogleTagManager(output);
 console.log('Installed Google Tag Manager on ' + googleTagManagerPages + ' public HTML pages.');
+
+function resolveClarityProjectId() {
+  const fromEnv = (process.env.MICROSOFT_CLARITY_ID || '').trim();
+  if (/^[a-z0-9]{6,24}$/i.test(fromEnv)) return fromEnv;
+
+  const envPath = path.join(root, '.env');
+  if (!fs.existsSync(envPath)) return '';
+  const envContent = fs.readFileSync(envPath, 'utf8');
+  for (const rawLine of envContent.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith('#') || !line.startsWith('MICROSOFT_CLARITY_ID=')) continue;
+    const candidate = line.slice('MICROSOFT_CLARITY_ID='.length).trim().replace(/^['"]|['"]$/g, '');
+    if (/^[a-z0-9]{6,24}$/i.test(candidate)) return candidate;
+  }
+  return '';
+}
+
+function injectMicrosoftClarity(directory, clarityId) {
+  if (!clarityId) return 0;
+  let updated = 0;
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    const target = path.join(directory, entry.name);
+    if (entry.isDirectory()) {
+      updated += injectMicrosoftClarity(target, clarityId);
+      continue;
+    }
+    if (!entry.isFile() || !/\.html?$/i.test(entry.name)) continue;
+
+    const relativePath = path.relative(output, target).split(path.sep).join('/');
+    if (PRIVATE_HTML_PAGES.has(relativePath) || relativePath.startsWith('admin/')) continue;
+
+    let html = fs.readFileSync(target, 'utf8');
+    if (html.includes('clarity.ms/tag/')) continue;
+
+    const claritySnippet = `<!-- Microsoft Clarity (interaction/idle-deferred to protect mobile performance) -->
+<script>(function(){var loaded=false;function loadClarity(){if(loaded)return;loaded=true;(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${clarityId}");}['pointerdown','keydown','touchstart','scroll'].forEach(function(ev){window.addEventListener(ev,loadClarity,{once:true,passive:true});});window.addEventListener('load',function(){setTimeout(loadClarity,4500);},{once:true});})();</script>
+<!-- End Microsoft Clarity -->`;
+
+    html = html.replace(/<\/head>/i, claritySnippet + '\n</head>');
+    fs.writeFileSync(target, html, 'utf8');
+    updated += 1;
+  }
+  return updated;
+}
+
+const clarityId = resolveClarityProjectId();
+const clarityPages = injectMicrosoftClarity(output, clarityId);
+if (clarityPages > 0) {
+  console.log('Installed Microsoft Clarity (' + clarityId + ') on ' + clarityPages + ' public HTML pages.');
+} else {
+  console.log('Microsoft Clarity skipped (set MICROSOFT_CLARITY_ID in env or enable via GTM container).');
+}
 
 
 function rewriteInternalLinksToCleanUrls(directory) {
@@ -165,15 +213,24 @@ function injectImagePerformanceHints(directory) {
     if (!entry.isFile() || !/\.html?$/i.test(entry.name)) continue;
 
     let html = fs.readFileSync(target, 'utf8');
-    let imageIndex = 0;
-    html = html.replace(/<img\b[^>]*>/gi, (tag) => {
-      imageIndex += 1;
+    const heroMainIdx = html.search(/<main\b/i);
+    const heroSectionEnd = heroMainIdx !== -1 ? html.indexOf('</section>', heroMainIdx) : -1;
+    const eagerCutoff = heroSectionEnd !== -1 ? heroSectionEnd : html.indexOf('</header>');
+    let mainHeroImgSet = false;
+
+    html = html.replace(/<img\b[^>]*>/gi, (tag, offset) => {
       let next = tag;
       if (!/\bdecoding\s*=/.test(next)) {
         next = next.endsWith('/>') ? next.slice(0, -2) + ' decoding="async" />' : next.slice(0, -1) + ' decoding="async">';
       }
-      // Keep the first two images eager to avoid delaying the logo/hero; lazy-load the rest.
-      if (imageIndex > 2 && !/\bloading\s*=/.test(next)) {
+      const inAboveFold = eagerCutoff !== -1 && offset <= eagerCutoff;
+      if (inAboveFold) {
+        next = next.replace(/\s*\bloading=["']lazy["']/gi, '');
+        if (heroMainIdx !== -1 && offset > heroMainIdx && !mainHeroImgSet && !/\bfetchpriority\s*=/.test(next)) {
+          next = next.endsWith('/>') ? next.slice(0, -2) + ' fetchpriority="high" />' : next.slice(0, -1) + ' fetchpriority="high">';
+          mainHeroImgSet = true;
+        }
+      } else if (!/\bloading\s*=/.test(next)) {
         next = next.endsWith('/>') ? next.slice(0, -2) + ' loading="lazy" />' : next.slice(0, -1) + ' loading="lazy">';
       }
       updatedImages += 1;

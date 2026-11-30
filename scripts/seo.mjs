@@ -11,8 +11,32 @@ export const SEO_PAGES = {
     description: "Meet ANVION IT SERVICES, an MSME-registered digital solutions company based in Karungal, Kanyakumari district, Tamil Nadu.",
   },
   'services.html': {
-    title: "IT Services in Kanyakumari | ANVION IT SERVICES",
-    description: "Explore web development, Flutter apps, custom software, digital marketing, branding and IT consulting from ANVION in Kanyakumari, Tamil Nadu.",
+    title: "Web, Flutter App & AI Software Development in Tamil Nadu | ANVION IT Services",
+    description: "Explore custom websites, offline-first Flutter mobile apps, AI workflow automation, Windows desktop tools, and SEO services from MSME-registered ANVION IT SERVICES.",
+    changefreq: 'weekly',
+    priority: '0.9',
+    faqs: [
+      {
+        question: "How much do websites, billing tools, and Flutter apps cost?",
+        answer: "Business websites typically start from Rs 14,999, offline-first retail billing utilities from Rs 24,999, and full-stack web or Flutter mobile apps from Rs 39,999 based on scope. You receive an itemized INR milestone quotation within 2 hours of inquiry with zero hidden SaaS rent.",
+      },
+      {
+        question: "Who owns the source code and intellectual property after delivery?",
+        answer: "You receive 100% ownership of all source code, Git repositories, UI design assets, database schemas, and production credentials upon final milestone settlement. ANVION IT SERVICES imposes zero vendor lock-in or mandatory per-seat monthly software licensing fees.",
+      },
+      {
+        question: "Can ANVION build offline-first Flutter mobile and Windows billing apps?",
+        answer: "Yes. Using Flutter, SQLite local B-Tree storage, and native Windows x64 toolchains, we build invoice generators, POS counters, and institutional Excel validators that run cleanly offline and sync automatically whenever mobile or office connectivity resumes.",
+      },
+      {
+        question: "How quickly do you start and do you sign an NDA?",
+        answer: "We sign mutual non-disclosure agreements before reviewing sensitive business workflows, datasets, or product roadmaps. Standard milestone engagements kick off within 3 to 5 business days after scope approval, with direct engineering access and a 30-day post-launch warranty.",
+      },
+      {
+        question: "Is ANVION an officially registered IT company in India?",
+        answer: "Yes. ANVION IT SERVICES is a Govt. of India Ministry of MSME registered Micro Enterprise under Udyam Registration Number UDYAM-TN-09-0098980 (NIC 62011), headquartered in Karungal, Kanyakumari district and serving businesses across Tamil Nadu and India.",
+      },
+    ],
   },
   'web-development.html': {
     title: "Website Development in Kanyakumari | ANVION",
@@ -60,8 +84,28 @@ export const SEO_PAGES = {
     description: 'Explore opportunities to learn, collaborate and contribute to web, mobile, software and emerging technology projects at ANVION IT SERVICES.',
   },
   'internships.html': {
-    title: 'IT Internships in Web & Flutter | ANVION',
-    description: 'Explore student internships at ANVION in web development, Flutter apps, AI automation and UI/UX design. Review current roles and application details.',
+    title: 'Web & Flutter IT Internships in Tamil Nadu (MSME Certified) | ANVION',
+    description: 'Apply for hands-on student internships in web development, Flutter mobile apps, AI automation, and UI/UX at Govt. MSME registered ANVION IT SERVICES in Tamil Nadu.',
+    changefreq: 'weekly',
+    priority: '0.9',
+    faqs: [
+      {
+        question: 'Do interns receive a Govt. MSME verified certificate?',
+        answer: 'Yes. Every intern who completes their assigned engineering project milestones and code reviews receives an official completion certificate backed by ANVION IT SERVICES Government of India MSME Udyam registration (UDYAM-TN-09-0098980), verifiable for college credits and placements.',
+      },
+      {
+        question: 'Which tech tracks are available in ANVION internships?',
+        answer: 'Students can apply across four practical engineering tracks: Full-Stack Web Development (React, Node.js, PostgreSQL), Flutter Mobile Development (Dart, SQLite, REST APIs), AI & Workflow Automation, and UI/UX Product Design using production client workflows.',
+      },
+      {
+        question: 'Can college students attend remotely or from Kanyakumari?',
+        answer: 'Yes. We offer flexible remote project cohorts across Tamil Nadu as well as mentored hybrid/in-person guidance near our Karungal, Kanyakumari office so B.E., B.Tech, BCA, and MCA students can collaborate around college semester schedules.',
+      },
+      {
+        question: 'What is the selection process and do interns build real projects?',
+        answer: 'Shortlisted applicants complete a concise technical screening exercise reviewed directly by our engineering leads. Selected interns work on production-grade components, maintain their own GitHub commit portfolios, and receive direct reply feedback within 2 business hours of applying.',
+      },
+    ],
   },
   'pricing.html': {
     title: 'Website & App Development Pricing | ANVION',
@@ -75,9 +119,40 @@ export const SEO_PAGES = {
     title: 'Business Technology Solutions | ANVION IT SERVICES',
     description: 'Explore ANVION solutions for CRM systems, e-commerce, education technology, applied AI and specialized digital architectures.',
   },
+  'solutions/clinics.html': {
+    title: 'Clinic & Healthcare Websites, WhatsApp Booking & Billing | ANVION IT SERVICES',
+    description: 'Get more direct patient bookings with fast clinic websites, WhatsApp appointment reminders, Google Maps visibility, and simple billing tools in Kanyakumari & Tamil Nadu.',
+    service: 'Clinic Website, Patient Booking & Healthcare Billing Tools',
+    faqs: [
+      { question: 'Do patients have to download an app to book an appointment?', answer: 'No. Patients open your clinic website directly on mobile and tap WhatsApp or your quick booking form in seconds.' },
+      { question: 'Can you keep our clinic phone number, doctor timings, and Google reviews in sync?', answer: 'Yes. We align your website with your Google Business Profile so patients see consistent OPD hours, directions, and live reviews.' },
+      { question: 'How quickly can a clinic website go live?', answer: 'Most clinic and diagnostic center websites go live within 7 to 12 business days once doctor profiles, services, and photos are shared.' },
+    ],
+  },
+  'solutions/retail-billing.html': {
+    title: 'Retail Billing App, Offline Invoicing & Excel Stock Tools | ANVION IT SERVICES',
+    description: 'Speed up counter checkout with offline-first billing apps, instant A4/thermal PDF invoices, UPI QR links, WhatsApp receipts, and Excel stock automation in Tamil Nadu.',
+    service: 'Offline Retail Billing Apps & Inventory Automation',
+    faqs: [
+      { question: 'Do we have to pay monthly subscriptions forever?', answer: 'No. You pay one agreed build milestone price and own the application outright with zero forced per-seat SaaS rent.' },
+      { question: 'Can the billing app run on Android phones and Windows PCs?', answer: 'Yes. We build both Flutter mobile billing apps and native Windows desktop tools tailored to your counter hardware.' },
+      { question: 'Can you customize the invoice format with our logo, HSN/GST fields, and UPI?', answer: 'Yes. Your business header, GST/tax breakdown, customer credit notes, and UPI payment links are matched directly to your bill format.' },
+    ],
+  },
+  'solutions/startups.html': {
+    title: 'Startup MVP Website & Mobile App Sprints | ANVION IT SERVICES',
+    description: 'Launch your startup web platform or Flutter mobile MVP in 2–5 weeks with transparent INR pricing, direct founder engineering, and 100% code ownership.',
+    service: 'Startup MVP Web & Flutter App Development',
+    faqs: [
+      { question: 'How much does a startup website or MVP app typically cost?', answer: 'Starter landing/waitlist sites start from Rs 14,999, while full-stack web apps and Flutter mobile MVPs start from Rs 39,999 depending on features and integrations.' },
+      { question: 'Do we sign an NDA and own the full source code?', answer: 'Yes. We sign NDAs before reviewing sensitive product specs, and 100% of the code, design assets, and deployment keys transfer to you.' },
+      { question: "I don't know React or backend databases—can you recommend the right stack?", answer: 'Yes. Tell us what problem your customers have and how your business works; we recommend the simplest reliable stack for your budget and launch timeline.' },
+    ],
+  },
   'service-details.html': {
     title: 'Digital Solutions & Technology Services | ANVION',
     description: 'Discover ANVION IT SERVICES web development, mobile apps, custom software, UI/UX, AI, cloud, backend and IoT delivery capabilities.',
+    canonicalOverride: '/services',
   },
   'start-a-project.html': {
     title: "Start a Website or App Project | ANVION",
@@ -129,6 +204,10 @@ export const SEO_PAGES = {
     title: "Terms of Service | ANVION IT SERVICES",
     description: "Review the terms for using the ANVION IT SERVICES website and engaging its digital and software services.",
   },
+  'refund-policy.html': {
+    title: "Refund & Cancellation Policy | ANVION IT SERVICES",
+    description: "Read ANVION IT SERVICES cancellation, milestone billing, third-party fee, and payment gateway refund processing policy.",
+  },
 };
 
 const NOINDEX_PAGES = [
@@ -147,9 +226,8 @@ const escapeHtml = (value) => String(value)
 
 const escapeJsonForHtml = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
 
-function buildOrganizationSchema(metadata, siteUrl, organizationId) {
-  return {
-    '@context': 'https://schema.org',
+function buildOrganizationSchema(metadata, siteUrl, organizationId, includeContext = true) {
+  const schema = {
     '@type': ['Organization', 'ProfessionalService'],
     '@id': organizationId,
     name: 'ANVION IT SERVICES',
@@ -165,7 +243,8 @@ function buildOrganizationSchema(metadata, siteUrl, organizationId) {
       'https://github.com/annuncio8427/Anvion-IT-Services',
     ],
     email: 'anvionitservices@gmail.com',
-    telephone: '+91 9150270802',
+    telephone: '+91-9150270802',
+    identifier: 'UDYAM-TN-09-0098980',
     contactPoint: [
       {
         '@type': 'ContactPoint',
@@ -199,19 +278,7 @@ function buildOrganizationSchema(metadata, siteUrl, organizationId) {
       postalCode: '629178',
       addressCountry: 'IN',
     },
-    areaServed: [
-      { '@type': 'AdministrativeArea', name: 'Kanyakumari district' },
-      { '@type': 'City', name: 'Nagercoil' },
-      { '@type': 'AdministrativeArea', name: 'Tirunelveli district' },
-      { '@type': 'AdministrativeArea', name: 'Tenkasi district' },
-      { '@type': 'State', name: 'Tamil Nadu' },
-      { '@type': 'Country', name: 'India' },
-    ],
-    identifier: {
-      '@type': 'PropertyValue',
-      name: 'Udyam Registration Number',
-      value: 'UDYAM-TN-09-0098980',
-    },
+    areaServed: ['Tamil Nadu', 'India'],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'IT and Digital Services',
@@ -235,6 +302,8 @@ function buildOrganizationSchema(metadata, siteUrl, organizationId) {
       'IT consulting',
     ],
   };
+  if (includeContext) schema['@context'] = 'https://schema.org';
+  return schema;
 }
 
 function buildWebSiteSchema(siteUrl, websiteId, organizationId) {
@@ -267,13 +336,16 @@ function buildStructuredData(file, metadata, canonical, siteUrl) {
 
   if (isHome) {
     return [
-      buildOrganizationSchema(metadata, siteUrl, organizationId),
+      buildOrganizationSchema(metadata, siteUrl, organizationId, true),
       buildWebSiteSchema(siteUrl, websiteId, organizationId),
       { '@context': 'https://schema.org', ...webPage },
     ];
   }
 
-  const graph = [webPage];
+  const graph = [
+    buildOrganizationSchema(metadata, siteUrl, organizationId, false),
+    webPage,
+  ];
 
   if (metadata.service) {
     graph.push({
@@ -319,7 +391,7 @@ function applyPageSeo(publicDir, siteUrl, file, metadata) {
 
   let html = fs.readFileSync(target, 'utf8');
   // Use extensionless canonical URLs because Vercel cleanUrls redirects .html paths.
-  const canonicalPath = file === 'index.html' ? '/' : '/' + file.replace(/\.html?$/i, '');
+  const canonicalPath = metadata.canonicalOverride || (file === 'index.html' ? '/' : '/' + file.replace(/\.html?$/i, ''));
   const canonical = siteUrl + canonicalPath;
 
   // Remove prior managed tags so builds remain idempotent.
@@ -379,7 +451,19 @@ function applyPageSeo(publicDir, siteUrl, file, metadata) {
 
   html = html.replace(/<\/head>/i, tags + '\n</head>');
   fs.writeFileSync(target, html, 'utf8');
-  return canonical;
+  const defaultPriority = file === 'index.html'
+    ? '1.0'
+    : file.startsWith('privacy-') || file.startsWith('terms-') || file.startsWith('refund-')
+      ? '0.5'
+      : file === 'services.html' || file === 'internships.html' || file.startsWith('solutions/')
+        ? '0.9'
+        : '0.8';
+  return {
+    loc: canonical,
+    includeInSitemap: !metadata.canonicalOverride,
+    changefreq: metadata.changefreq || (file === 'index.html' ? 'weekly' : 'monthly'),
+    priority: metadata.priority || defaultPriority,
+  };
 }
 
 function applyNoindex(publicDir, file) {
@@ -393,18 +477,23 @@ function applyNoindex(publicDir, file) {
 
 export function applySeo(publicDir, siteUrl = process.env.VERCEL_ENV === 'production' ? 'https://www.anvionitservices.in' : process.env.SITE_URL || 'https://www.anvionitservices.in') {
   siteUrl = siteUrl.replace(/\/+$/, '');
-  const sitemapUrls = [];
+  const seoEntries = [];
 
   for (const [file, metadata] of Object.entries(SEO_PAGES)) {
-    sitemapUrls.push(applyPageSeo(publicDir, siteUrl, file, metadata));
+    seoEntries.push(applyPageSeo(publicDir, siteUrl, file, metadata));
   }
 
   for (const file of NOINDEX_PAGES) applyNoindex(publicDir, file);
 
+  const lastmod = new Date().toISOString().slice(0, 10);
+  const sitemapEntries = seoEntries.filter((entry) => entry.includeInSitemap);
   const sitemap = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...sitemapUrls.map((url) => '  <url><loc>' + url.replaceAll('&', '&amp;') + '</loc></url>'),
+    ...sitemapEntries.map(
+      (entry) =>
+        `  <url>\n    <loc>${entry.loc.replaceAll('&', '&amp;')}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>${entry.changefreq}</changefreq>\n    <priority>${entry.priority}</priority>\n  </url>`
+    ),
     '</urlset>',
     '',
   ].join('\n');
@@ -414,10 +503,24 @@ export function applySeo(publicDir, siteUrl = process.env.VERCEL_ENV === 'produc
     'User-agent: *',
     'Allow: /',
     'Disallow: /api/',
+    'Disallow: /admin',
+    '',
+    'User-agent: GPTBot',
+    'Allow: /',
+    '',
+    'User-agent: OAI-SearchBot',
+    'Allow: /',
+    '',
+    'User-agent: PerplexityBot',
+    'Allow: /',
+    '',
+    'User-agent: ClaudeBot',
+    'Allow: /',
+    '',
     'Sitemap: ' + siteUrl + '/sitemap.xml',
     '',
   ].join('\n');
   fs.writeFileSync(path.join(publicDir, 'robots.txt'), robots, 'utf8');
 
-  return { pageCount: sitemapUrls.length, noindexCount: NOINDEX_PAGES.length, siteUrl };
+  return { pageCount: seoEntries.length, sitemapCount: sitemapEntries.length, noindexCount: NOINDEX_PAGES.length, siteUrl };
 }

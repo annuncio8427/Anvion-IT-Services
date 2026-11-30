@@ -2,8 +2,6 @@
    ANVION IT SERVICES - Modern UI Enhancements & Next-Gen Design System
    =================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
-
 :root {
   --brand-blue: #00A3FF;
   --brand-blue-hover: #008be5;
@@ -65,7 +63,6 @@ body {
   background-image: 
     radial-gradient(at 0% 0%, rgba(0, 163, 255, 0.07) 0px, transparent 50%),
     radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.05) 0px, transparent 50%);
-  background-attachment: fixed;
 }
 
 /* Typography Hierarchy */
@@ -498,6 +495,54 @@ select.input-tech:focus {
   select,
   textarea {
     font-size: 16px !important;
+  }
+}
+
+/* Mobile performance: dial back heavy Gaussian blurs, infinite pulses & heavy transitions on Android/phones */
+@media (max-width: 767px) {
+  .hero-glow,
+  .ambient-orb {
+    display: none !important;
+  }
+
+  header,
+  .glass-panel,
+  .glass-dropdown,
+  .glass-chip,
+  .glass-card,
+  .toast,
+  [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .animate-pulse,
+  .animate-ping,
+  .animate-bounce,
+  .status-live-dot::after,
+  .whatsapp-float-pulse {
+    animation: none !important;
+  }
+
+  .tech-border,
+  .tech-border-glow,
+  article.project-card,
+  article.tech-border,
+  .bento-card,
+  .service-card,
+  .btn-glow,
+  a,
+  button {
+    transition-duration: 0.12s !important;
+  }
+
+  .tech-border:hover,
+  .tech-border-glow:hover,
+  article.project-card:hover,
+  article.tech-border:hover,
+  .bento-card:hover,
+  .service-card:hover {
+    transform: none !important;
   }
 }
 

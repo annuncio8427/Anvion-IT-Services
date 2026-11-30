@@ -106,6 +106,9 @@
           <span class="material-symbols-outlined text-sm">send</span>
         </button>
       </form>
+      <p class="px-3 pb-2 pt-1 bg-[#0E1118] text-[10px] text-neutral-400 text-center">
+        Direct founder reply in under 2 hours on <a href="https://wa.me/919150270802" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline font-semibold">WhatsApp (+91 9150270802)</a>
+      </p>
 
     </div>
 
@@ -146,6 +149,28 @@
   `;
 
   document.body.appendChild(container);
+
+  // Sticky Mobile Action Bar (Fixed bottom Call Now + WhatsApp dock on mobile viewports)
+  const isPrivateRoute = /^\/?admin(?:\/|-login|\.html|$)|forgot-password/i.test(window.location.pathname || '');
+  if (!isPrivateRoute && !document.getElementById('sidebar') && !document.getElementById('anvionMobileActionBar')) {
+    const mobileBar = document.createElement('nav');
+    mobileBar.id = 'anvionMobileActionBar';
+    mobileBar.setAttribute('aria-label', 'Mobile Quick Contact');
+    mobileBar.className = 'md:hidden fixed bottom-0 left-0 right-0 z-[9998]';
+    mobileBar.innerHTML = `
+      <a href="tel:+919150270802" class="anvion-mobile-cta anvion-mobile-cta-call">
+        <span class="material-symbols-outlined text-lg" aria-hidden="true">call</span>
+        <span>Call Now</span>
+      </a>
+      <a href="https://wa.me/919150270802?text=Hi%20ANVION%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="anvion-mobile-cta anvion-mobile-cta-whatsapp">
+        <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.04-1.077-.077-.282-.086-.632-.23-1.092-.432-1.928-.844-3.177-2.803-3.275-2.933-.095-.128-.778-1.036-.778-1.975 0-.94.492-1.403.666-1.597.174-.194.38-.243.507-.243.127 0 .254.002.366.007.119.006.277-.045.433.329.162.388.552 1.345.602 1.442.049.097.082.212.016.34-.065.13-.098.21-.194.321-.097.112-.204.25-.292.336-.098.096-.2.2-.086.396.114.195.508.839 1.09 1.357.75.669 1.382.876 1.578.973.196.098.312.083.428-.05.116-.134.494-.576.626-.774.133-.198.265-.165.446-.098.181.066 1.149.542 1.347.64.198.099.33.148.379.231.049.083.049.48-.095.885zM12 2C6.477 2 2 6.477 2 12c0 1.891.524 3.661 1.434 5.176L2 22l4.982-1.309A9.957 9.957 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18.2c-1.637 0-3.167-.47-4.464-1.282l-.32-.2-2.957.776.79-2.883-.21-.334A8.175 8.175 0 013.8 12c0-4.521 3.679-8.2 8.2-8.2 4.521 0 8.2 3.679 8.2 8.2 0 4.521-3.679 8.2-8.2 8.2z"/>
+        </svg>
+        <span>WhatsApp</span>
+      </a>
+    `;
+    document.body.appendChild(mobileBar);
+  }
 
   // 2. DOM Elements
   const aiWindow = document.getElementById('anvionAiWindow');

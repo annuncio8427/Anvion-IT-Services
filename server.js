@@ -376,25 +376,35 @@ app.post('/api/careers/apply', upload.single('resume'), async (req, res) => {
   }
 });
 
-// Submit Contact Message
+// Submit Contact Message (supports both 3-field quick quote form and full contact payloads)
 app.post('/api/contact', async (req, res) => {
   try {
     const { name, email, phone, company, service, budget, message } = req.body;
+    const cleanName = typeof name === 'string' ? name.trim() : '';
+    const cleanPhone = typeof phone === 'string' ? phone.trim() : '';
+    const cleanEmail = typeof email === 'string' ? email.trim().toLowerCase() : '';
+    const cleanCompany = typeof company === 'string' ? company.trim() : '';
+    const cleanService = typeof service === 'string' && service.trim() ? service.trim() : 'General Inquiry';
+    const cleanBudget = typeof budget === 'string' && budget.trim() ? budget.trim() : 'Unspecified';
+    const cleanMessage =
+      typeof message === 'string' && message.trim()
+        ? message.trim()
+        : `Quick quote inquiry for ${cleanService}${cleanPhone ? ' (Phone/WhatsApp: ' + cleanPhone + ')' : ''}`;
 
-    if (!name || !email || !message) {
-      return res.status(400).json({ error: 'Name, email, and message are required.' });
+    if (!cleanName || (!cleanPhone && !cleanEmail)) {
+      return res.status(400).json({ error: 'Name and phone/WhatsApp or email are required.' });
     }
 
     // 1. Save to Drizzle PostgreSQL
     try {
       await db.insert(contactMessages).values({
-        name: name.trim(),
-        email: email.trim().toLowerCase(),
-        phone: phone ? phone.trim() : null,
-        company: company ? company.trim() : null,
-        service: service || null,
-        budget: budget || null,
-        message: message.trim(),
+        name: cleanName,
+        email: cleanEmail,
+        phone: cleanPhone || null,
+        company: cleanCompany || null,
+        service: cleanService,
+        budget: cleanBudget,
+        message: cleanMessage,
         status: 'unread',
         ipAddress: req.ip,
       });
@@ -406,13 +416,13 @@ app.post('/api/contact', async (req, res) => {
     if (adminDb) {
       try {
         await adminDb.collection('contactMessages').add({
-          name: name.trim(),
-          email: email.trim().toLowerCase(),
-          phone: phone ? phone.trim() : '',
-          company: company ? company.trim() : '',
-          service: service || '',
-          budget: budget || '',
-          message: message.trim(),
+          name: cleanName,
+          email: cleanEmail,
+          phone: cleanPhone,
+          company: cleanCompany,
+          service: cleanService,
+          budget: cleanBudget,
+          message: cleanMessage,
           status: 'UNREAD',
           ipAddress: req.ip,
           createdAt: new Date().toISOString(),
@@ -432,15 +442,15 @@ app.post('/api/contact', async (req, res) => {
           body: JSON.stringify({
             timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
             source: 'Contact Form (Web)',
-            name: name.trim(),
-            email: email.trim().toLowerCase(),
-            phone: phone ? phone.trim() : '',
-            company: company ? company.trim() : '',
+            name: cleanName,
+            email: cleanEmail,
+            phone: cleanPhone,
+            company: cleanCompany,
             country: 'India',
-            service: service || 'General Inquiry',
-            serviceCategory: service || 'General Inquiry',
-            budget: budget || 'Unspecified',
-            message: message.trim(),
+            service: cleanService,
+            serviceCategory: cleanService,
+            budget: cleanBudget,
+            message: cleanMessage,
             status: 'NEW',
           }),
         }).catch((ge) => console.warn('[Google Sheets Sync] Webhook notice:', ge.message));
@@ -2109,15 +2119,28 @@ app.get('/internships', servePage('internships.html'));
 app.get('/case-studies', servePage('case-studies.html'));
 app.get('/pricing', servePage('pricing.html'));
 app.get('/blog', servePage('blog.html'));
+app.get('/solutions/clinics', servePage('solutions/clinics.html'));
+app.get('/solutions/retail-billing', servePage('solutions/retail-billing.html'));
+app.get('/solutions/startups', servePage('solutions/startups.html'));
+app.get('/privacy-policy', servePage('privacy-policy.html'));
+app.get('/terms-of-service', servePage('terms-of-service.html'));
+app.get('/refund-policy', servePage('refund-policy.html'));
 app.get('/404', servePage('404.html'));
 
 // Local fallback only. Vercel's CDN serves public/index.html at / and returns
-// its normal 404 for unknown static paths without invoking this function.
+// public/404.html for unknown static paths without invoking this function.
 if (!process.env.VERCEL) {
   app.get('*', (req, res) => {
-    res.sendFile(path.join(publicDir, 'index.html'));
+    if (req.path === '/api' || req.path.startsWith('/api/')) {
+      return res.status(404).json({ error: 'API endpoint not found' });
+    }
+    return res.status(404).sendFile(path.join(publicDir, '404.html'));
   });
 }
+
+app.use('/api', (req, res) => {
+  res.status(404).json({ error: 'API endpoint not found' });
+});
 
 
 // Normalize unhandled route/middleware errors into predictable API responses.

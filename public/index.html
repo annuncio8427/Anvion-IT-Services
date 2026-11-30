@@ -3,8 +3,6 @@
 <html class="dark" lang="en-IN">
 
 <head>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <meta charset="utf-8"/>
 
@@ -38,69 +36,21 @@
 
   
 
-  <!-- Tailwind CSS CDN with plugins -->
+  <!-- Precompiled Tailwind CSS -->
+  <link rel="stylesheet" href="/css/tailwind.min.css"/>
 
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-
-  <!-- Google Fonts -->
-
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet"/>
-
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <!-- Google Fonts (non-blocking) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet"/>
+  </noscript>
 
   <!-- Custom Stylesheet -->
-
   <link rel="stylesheet" href="css/custom-styles.css"/>
-
-  <script id="tailwind-config">
-
-    tailwind.config = {
-
-      darkMode: "class",
-
-      theme: {
-
-        extend: {
-
-          colors: {
-
-            "surface": "#0E1015",
-
-            "surface-low": "#060709",
-
-            "surface-card": "#11141C",
-
-            "surface-border": "rgba(255, 255, 255, 0.08)",
-
-            "brand-blue": "#00A3FF",
-
-            "brand-blue-hover": "#008BE5",
-
-            "brand-cyan": "#00F5FF",
-
-            "brand-purple": "#8B5CF6",
-
-            "brand-emerald": "#10B981"
-
-          },
-
-          fontFamily: {
-
-            sans: ["Inter", "sans-serif"],
-
-            display: ["Plus Jakarta Sans", "sans-serif"],
-
-            mono: ["JetBrains Mono", "monospace"]
-
-          }
-
-        }
-
-      }
-
-    };
-
-  </script>
 
   <style>
 
@@ -219,12 +169,8 @@
   </style>
 
 <link rel="stylesheet" href="/css/mobile-responsive.css">
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-55CJC5NS');</script>
+<!-- Google Tag Manager (interaction/idle-deferred to protect mobile TTI/TBT) -->
+<script>window.dataLayer=window.dataLayer||[];(function(){var loaded=false;function loadGtm(){if(loaded)return;loaded=true;(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-55CJC5NS');}['pointerdown','keydown','touchstart','scroll'].forEach(function(ev){window.addEventListener(ev,loadGtm,{once:true,passive:true});});window.addEventListener('load',function(){setTimeout(loadGtm,4500);},{once:true});})();</script>
 <!-- End Google Tag Manager -->
 <script src="/js/seo-conversions.js" defer></script>
 <meta name="description" content="ANVION IT SERVICES is a Govt. of India MSME registered software company in Kanyakumari, Tamil Nadu specializing in web, mobile, and custom desktop development.">
@@ -248,7 +194,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="twitter:title" content="ANVION IT SERVICES | Web, App &amp; Software Development in Kanyakumari">
 <meta name="twitter:description" content="ANVION IT SERVICES is a Govt. of India MSME registered software company in Kanyakumari, Tamil Nadu specializing in web, mobile, and custom desktop development.">
 <meta name="theme-color" content="#0d0e12">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["Organization","ProfessionalService"],"@id":"https://www.anvionitservices.in/#organization","name":"ANVION IT SERVICES","alternateName":["Anvion","Anvion IT Services"],"legalName":"ANVION IT SERVICES","url":"https://www.anvionitservices.in/","logo":"https://www.anvionitservices.in/images/logo.png","image":"https://www.anvionitservices.in/images/logo.png","hasMap":"https://share.google/EISNUuvcmOfdXeBbe","sameAs":["https://www.linkedin.com/in/anvion-it-services-1912163a8","https://www.instagram.com/anvion_it_services","https://github.com/annuncio8427/Anvion-IT-Services"],"email":"anvionitservices@gmail.com","telephone":"+91 9150270802","contactPoint":[{"@type":"ContactPoint","telephone":"+91 9150270802","email":"anvionitservices@gmail.com","contactType":"customer enquiries","areaServed":"IN","availableLanguage":["English","Tamil"]},{"@type":"ContactPoint","telephone":"+91 8438464047","contactType":"customer enquiries","areaServed":"IN","availableLanguage":["English","Tamil"]},{"@type":"ContactPoint","telephone":"+91 9042836927","contactType":"customer enquiries","areaServed":"IN","availableLanguage":["English","Tamil"]}],"description":"ANVION IT SERVICES is a Govt. of India MSME registered software company in Kanyakumari, Tamil Nadu specializing in web, mobile, and custom desktop development.","address":{"@type":"PostalAddress","streetAddress":"Door No. 7-69D, Maria Rose Franco, Mangantruvillai, Mangalakuntu, Vilavancode PO","addressLocality":"Karungal","addressRegion":"Tamil Nadu","postalCode":"629178","addressCountry":"IN"},"areaServed":[{"@type":"AdministrativeArea","name":"Kanyakumari district"},{"@type":"City","name":"Nagercoil"},{"@type":"AdministrativeArea","name":"Tirunelveli district"},{"@type":"AdministrativeArea","name":"Tenkasi district"},{"@type":"State","name":"Tamil Nadu"},{"@type":"Country","name":"India"}],"identifier":{"@type":"PropertyValue","name":"Udyam Registration Number","value":"UDYAM-TN-09-0098980"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"IT and Digital Services","itemListElement":[{"@type":"OfferCatalog","name":"Website and Web Application Development"},{"@type":"OfferCatalog","name":"Flutter Mobile App Development"},{"@type":"OfferCatalog","name":"Custom Desktop Software Development"},{"@type":"OfferCatalog","name":"Digital Marketing and SEO"},{"@type":"OfferCatalog","name":"Branding and UI/UX Design"},{"@type":"OfferCatalog","name":"IT Consulting and Solution Architecture"}]},"knowsAbout":["Website development","Mobile application development","Custom desktop software","Digital marketing and search engine optimization","Brand identity and UI/UX design","AI and workflow automation","Cloud and backend development","IT consulting"]}</script>
+<script type="application/ld+json">{"@type":["Organization","ProfessionalService"],"@id":"https://www.anvionitservices.in/#organization","name":"ANVION IT SERVICES","alternateName":["Anvion","Anvion IT Services"],"legalName":"ANVION IT SERVICES","url":"https://www.anvionitservices.in/","logo":"https://www.anvionitservices.in/images/logo.png","image":"https://www.anvionitservices.in/images/logo.png","hasMap":"https://share.google/EISNUuvcmOfdXeBbe","sameAs":["https://www.linkedin.com/in/anvion-it-services-1912163a8","https://www.instagram.com/anvion_it_services","https://github.com/annuncio8427/Anvion-IT-Services"],"email":"anvionitservices@gmail.com","telephone":"+91-9150270802","identifier":"UDYAM-TN-09-0098980","contactPoint":[{"@type":"ContactPoint","telephone":"+91 9150270802","email":"anvionitservices@gmail.com","contactType":"customer enquiries","areaServed":"IN","availableLanguage":["English","Tamil"]},{"@type":"ContactPoint","telephone":"+91 8438464047","contactType":"customer enquiries","areaServed":"IN","availableLanguage":["English","Tamil"]},{"@type":"ContactPoint","telephone":"+91 9042836927","contactType":"customer enquiries","areaServed":"IN","availableLanguage":["English","Tamil"]}],"description":"ANVION IT SERVICES is a Govt. of India MSME registered software company in Kanyakumari, Tamil Nadu specializing in web, mobile, and custom desktop development.","address":{"@type":"PostalAddress","streetAddress":"Door No. 7-69D, Maria Rose Franco, Mangantruvillai, Mangalakuntu, Vilavancode PO","addressLocality":"Karungal","addressRegion":"Tamil Nadu","postalCode":"629178","addressCountry":"IN"},"areaServed":["Tamil Nadu","India"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"IT and Digital Services","itemListElement":[{"@type":"OfferCatalog","name":"Website and Web Application Development"},{"@type":"OfferCatalog","name":"Flutter Mobile App Development"},{"@type":"OfferCatalog","name":"Custom Desktop Software Development"},{"@type":"OfferCatalog","name":"Digital Marketing and SEO"},{"@type":"OfferCatalog","name":"Branding and UI/UX Design"},{"@type":"OfferCatalog","name":"IT Consulting and Solution Architecture"}]},"knowsAbout":["Website development","Mobile application development","Custom desktop software","Digital marketing and search engine optimization","Brand identity and UI/UX design","AI and workflow automation","Cloud and backend development","IT consulting"],"@context":"https://schema.org"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.anvionitservices.in/#website","url":"https://www.anvionitservices.in/","name":"ANVION IT SERVICES","alternateName":"Anvion","publisher":{"@id":"https://www.anvionitservices.in/#organization"},"inLanguage":"en-IN"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.anvionitservices.in/#webpage","url":"https://www.anvionitservices.in/","name":"ANVION IT SERVICES | Web, App & Software Development in Kanyakumari","description":"ANVION IT SERVICES is a Govt. of India MSME registered software company in Kanyakumari, Tamil Nadu specializing in web, mobile, and custom desktop development.","inLanguage":"en-IN","isPartOf":{"@id":"https://www.anvionitservices.in/#website"},"publisher":{"@id":"https://www.anvionitservices.in/#organization"}}</script>
 </head>
@@ -283,7 +229,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <div class="h-10 w-10 rounded-xl bg-surface border border-white/10 flex items-center justify-center p-1.5 group-hover:border-brand-blue group-hover:shadow-[0_0_15px_rgba(0,163,255,0.4)] transition-all">
 
-          <img alt="ANVION Logo" class="h-full w-full object-contain filter brightness-110" src="images/logo.png" decoding="async" />
+          <img alt="ANVION Logo" class="h-full w-full object-contain filter brightness-110" src="images/logo.webp" width="256" height="256"  decoding="async" />
 
         </div>
 
@@ -388,7 +334,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.15] tracking-tight">
 
-            Website, Mobile App &amp; Custom Software Development in <span class="text-gradient-hero">Kanyakumari &amp; Tamil Nadu.</span>
+            Custom Websites, Billing Tools &amp; Mobile Apps Built for <span class="text-gradient-hero">Growing Businesses.</span>
 
           </h1>
 
@@ -396,45 +342,59 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <p class="text-base sm:text-lg text-neutral-300 leading-relaxed max-w-2xl">
 
-            <strong>ANVION IT SERVICES</strong> is a technology and digital solutions company focused on helping businesses establish, strengthen, and grow their digital presence. We combine technology, creativity, and business strategy to deliver innovative digital solutions that simplify operations, improve customer engagement, and create new growth opportunities.
+            <strong>ANVION IT SERVICES</strong> builds fast customer websites, offline billing &amp; data software, and Android/iOS apps that cut manual work and bring you more enquiries—without tech jargon.
 
           </p>
 
-          <p class="text-xs sm:text-sm text-brand-blue font-mono font-medium">
+          <p class="text-xs sm:text-sm text-neutral-400 font-mono">
 
-            Our mission is to make technology accessible, practical, and valuable for businesses of every size.
-
-            <span class="block mt-2 text-neutral-400">Based in Karungal, serving businesses in Kanyakumari, Nagercoil, Tirunelveli, Tenkasi and across Tamil Nadu.</span>
+            Govt. MSME registered software studio in Karungal, serving businesses across Kanyakumari, Nagercoil, Tirunelveli, Tenkasi &amp; Tamil Nadu.
 
           </p>
 
-          <!-- Interactive CTAs -->
+          <!-- Interactive CTAs: One Clear Primary Action + Subtle Secondary Links -->
 
-          <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
+          <div class="space-y-3 pt-2">
 
-            <a href="/start-a-project" class="w-full sm:w-auto justify-center bg-brand-blue hover:bg-brand-blue-hover text-white text-sm font-bold px-7 py-3.5 rounded-xl shadow-lg shadow-brand-blue/40 transition-all btn-glow inline-flex items-center gap-2">
+            <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-5">
 
-              <span>Start a Project</span>
+              <a href="/contact#contactForm" class="w-full sm:w-auto justify-center bg-brand-blue hover:bg-brand-blue-hover text-white text-sm font-bold px-8 py-4 rounded-xl shadow-lg shadow-brand-blue/40 transition-all btn-glow inline-flex items-center gap-2">
 
-              <span class="material-symbols-outlined text-base">arrow_forward</span>
+                <span>Get a Free Quote</span>
 
-            </a>
+                <span class="material-symbols-outlined text-base">arrow_forward</span>
 
-            <a href="https://wa.me/919150270802?text=Hi%20ANVION,%20I%20would%20like%20to%20discuss%20a%20new%20project." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto justify-center bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold px-6 py-3.5 rounded-xl shadow-lg shadow-emerald-600/30 transition-all inline-flex items-center gap-2">
+              </a>
 
-              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+              <div class="flex flex-wrap items-center justify-center sm:justify-start gap-4 sm:gap-5">
 
-              <span>WhatsApp Discussion</span>
+                <a href="/pricing#consultation" class="text-sm font-medium text-neutral-300 hover:text-white transition-colors inline-flex items-center gap-1.5 py-2">
 
-            </a>
+                  <span class="material-symbols-outlined text-base text-brand-blue">calendar_month</span>
 
-            <a href="/projects" class="w-full sm:w-auto justify-center bg-surface-card hover:bg-white/10 text-white text-sm font-semibold px-6 py-3.5 rounded-xl border border-white/10 transition-all inline-flex items-center gap-1.5">
+                  <span class="underline underline-offset-4 decoration-white/25 hover:decoration-brand-blue">Book a 15-Min Call</span>
 
-              <span>View Projects</span>
+                </a>
 
-              <span class="material-symbols-outlined text-sm">visibility</span>
+                <a href="/projects" class="text-sm font-medium text-neutral-400 hover:text-white transition-colors inline-flex items-center gap-1 py-2">
 
-            </a>
+                  <span>See Live Projects</span>
+
+                  <span class="material-symbols-outlined text-sm">chevron_right</span>
+
+                </a>
+
+              </div>
+
+            </div>
+
+            <p class="text-xs text-neutral-400 flex items-center justify-center sm:justify-start gap-1.5">
+
+              <span class="material-symbols-outlined text-emerald-400 text-sm">bolt</span>
+
+              <span>Direct founder reply in under 2 hours &bull; No obligation or sales pitch</span>
+
+            </p>
 
           </div>
 
@@ -549,7 +509,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
               <div class="relative rounded-xl overflow-hidden aspect-[16/10] bg-black border border-white/10">
 
-                <img id="heroPreviewImg" src="images/projects/homeluxe/homeluxe-hero.jpg" alt="Featured Project Preview" class="w-full h-full object-cover transition-all duration-500" decoding="async" />
+                <img id="heroPreviewImg" src="images/projects/homeluxe/homeluxe-hero.webp" alt="Featured Project Preview" class="w-full h-full object-cover transition-all duration-500" width="720" height="480"  decoding="async"  fetchpriority="high" />
 
                 <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
 
@@ -642,7 +602,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <!-- Impact Card 1: St. Joseph College of Arts & Science -->
           <a href="/project-st-joseph" class="tech-border rounded-2xl p-6 bg-surface/90 hover:bg-surface border border-white/10 hover:border-brand-blue/40 transition-all flex flex-col sm:flex-row items-start sm:items-center gap-5 shadow-lg group">
             <div class="w-16 h-16 rounded-xl bg-white p-2 flex items-center justify-center shadow-sm border border-white/20 shrink-0 group-hover:scale-105 transition-transform">
-              <img src="images/clients/st-joseph-college.jpg" alt="St. Joseph College of Arts and Science" class="max-h-full max-w-full object-contain"  decoding="async"  loading="lazy" />
+              <img src="images/clients/st-joseph-college.webp" alt="St. Joseph College of Arts and Science" class="max-h-full max-w-full object-contain" width="156" height="160"  decoding="async"  loading="lazy" />
             </div>
             <div class="min-w-0 flex-1">
               <div class="flex flex-wrap items-center justify-between gap-2">
@@ -664,7 +624,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <!-- Impact Card 2: Virgin Water & Waste Water Solution -->
           <a href="/case-studies" class="tech-border rounded-2xl p-6 bg-surface/90 hover:bg-surface border border-white/10 hover:border-brand-cyan/40 transition-all flex flex-col sm:flex-row items-start sm:items-center gap-5 shadow-lg group">
             <div class="w-16 h-16 rounded-xl bg-white p-2 flex items-center justify-center shadow-sm border border-white/20 shrink-0 group-hover:scale-105 transition-transform">
-              <img src="images/clients/virgin-water-solution.jpg" alt="Virgin Water &amp; Waste Water Solution" class="max-h-full max-w-full object-contain"  decoding="async"  loading="lazy" />
+              <img src="images/clients/virgin-water-solution.webp" alt="Virgin Water &amp; Waste Water Solution" class="max-h-full max-w-full object-contain" width="160" height="160"  decoding="async"  loading="lazy" />
             </div>
             <div class="min-w-0 flex-1">
               <div class="flex flex-wrap items-center justify-between gap-2">
@@ -822,7 +782,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <div class="relative h-48 w-full overflow-hidden bg-neutral-900">
 
-            <img src="images/projects/homeluxe/homeluxe-hero.jpg" alt="HOMELUXE business website developed by ANVION" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" decoding="async"  loading="lazy" />
+            <img src="images/projects/homeluxe/homeluxe-hero.webp" alt="HOMELUXE business website developed by ANVION" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" width="720" height="480"  decoding="async"  loading="lazy" />
 
             <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"></div>
 
@@ -862,7 +822,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <div class="relative h-48 w-full overflow-hidden bg-neutral-900">
 
-            <img src="images/projects/smart-invoice-builder/bill-details-form.jpg" alt="Flutter mobile application interface from ANVION Smart Invoice Builder" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" decoding="async"  loading="lazy" />
+            <img src="images/projects/smart-invoice-builder/bill-details-form.webp" alt="Flutter mobile application interface from ANVION Smart Invoice Builder" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" width="460" height="1024"  decoding="async"  loading="lazy" />
 
             <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"></div>
 
@@ -902,7 +862,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <div class="relative h-48 w-full overflow-hidden bg-neutral-900">
 
-            <img src="images/projects/eduverify/dashboard-view.png" alt="Desktop Software Engineering" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" decoding="async"  loading="lazy" />
+            <img src="images/projects/eduverify/dashboard-view.webp" alt="Desktop Software Engineering" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" width="1024" height="639"  decoding="async"  loading="lazy" />
 
             <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
 
@@ -942,7 +902,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <div class="relative h-48 w-full overflow-hidden bg-neutral-900">
 
-            <img src="images/projects/st-joseph/st-joseph-logo.jpg" alt="St. Joseph College digital marketing case study by ANVION" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" decoding="async"  loading="lazy" />
+            <img src="images/projects/st-joseph/st-joseph-logo.webp" alt="St. Joseph College digital marketing case study by ANVION" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" width="391" height="400"  decoding="async"  loading="lazy" />
 
             <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"></div>
 
@@ -982,7 +942,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <div class="relative h-48 w-full overflow-hidden bg-neutral-900">
 
-            <img src="images/projects/smart-invoice-builder/invoice-pdf-preview.png" alt="Interface and document design example from ANVION Smart Invoice Builder" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" decoding="async"  loading="lazy" />
+            <img src="images/projects/smart-invoice-builder/invoice-pdf-preview.webp" alt="Interface and document design example from ANVION Smart Invoice Builder" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" width="460" height="1024"  decoding="async"  loading="lazy" />
 
             <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"></div>
 
@@ -1022,7 +982,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <div class="relative h-48 w-full overflow-hidden bg-neutral-900">
 
-            <img src="images/it-strategy.jpg" alt="IT Strategy & Architecture" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
+            <img src="images/it-strategy.webp" alt="IT Strategy & Architecture" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" width="1200" height="798"  decoding="async" />
 
             <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"></div>
 
@@ -1055,6 +1015,66 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
 
         </article>
+
+      </div>
+
+      <!-- Focused Industry Playbooks -->
+
+      <div class="mt-10 p-6 rounded-2xl bg-surface border border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+
+        <div>
+
+          <p class="text-[11px] font-mono font-bold uppercase tracking-widest text-brand-blue">Tailored Solutions by Business Type</p>
+
+          <h3 class="font-display font-bold text-lg text-white mt-1">Looking for something specific to your industry?</h3>
+
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full lg:w-auto">
+
+          <a href="/solutions/clinics" class="px-4 py-3 rounded-xl bg-white/[0.03] hover:bg-brand-blue/10 border border-white/10 hover:border-brand-blue/40 transition-colors flex items-center justify-between gap-3">
+
+            <div>
+
+              <p class="text-xs font-bold text-white">Clinics &amp; Doctors</p>
+
+              <p class="text-[11px] text-neutral-400">WhatsApp booking &amp; SEO</p>
+
+            </div>
+
+            <span class="material-symbols-outlined text-sm text-brand-blue">arrow_forward</span>
+
+          </a>
+
+          <a href="/solutions/retail-billing" class="px-4 py-3 rounded-xl bg-white/[0.03] hover:bg-brand-blue/10 border border-white/10 hover:border-brand-blue/40 transition-colors flex items-center justify-between gap-3">
+
+            <div>
+
+              <p class="text-xs font-bold text-white">Retail Billing</p>
+
+              <p class="text-[11px] text-neutral-400">Offline PDF &amp; UPI tools</p>
+
+            </div>
+
+            <span class="material-symbols-outlined text-sm text-brand-blue">arrow_forward</span>
+
+          </a>
+
+          <a href="/solutions/startups" class="px-4 py-3 rounded-xl bg-white/[0.03] hover:bg-brand-blue/10 border border-white/10 hover:border-brand-blue/40 transition-colors flex items-center justify-between gap-3">
+
+            <div>
+
+              <p class="text-xs font-bold text-white">Startups &amp; MVPs</p>
+
+              <p class="text-[11px] text-neutral-400">2–5 week fixed sprints</p>
+
+            </div>
+
+            <span class="material-symbols-outlined text-sm text-brand-blue">arrow_forward</span>
+
+          </a>
+
+        </div>
 
       </div>
 
@@ -1100,7 +1120,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
             <div class="h-52 relative overflow-hidden bg-neutral-900">
 
-              <img src="images/projects/homeluxe/homeluxe-hero.jpg" alt="HomeLuxe Luxury Real Estate" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" decoding="async"  loading="lazy" />
+              <img src="images/projects/homeluxe/homeluxe-hero.webp" alt="HomeLuxe Luxury Real Estate" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" width="720" height="480"  decoding="async"  loading="lazy" />
 
               <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
 
@@ -1186,13 +1206,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
                 <div class="w-20 h-36 rounded-xl border border-white/20 bg-neutral-900 overflow-hidden shadow-xl transform -rotate-6">
 
-                  <img src="images/projects/smart-invoice-builder/bill-details-form.jpg" alt="Invoice Form" class="w-full h-auto object-cover"  decoding="async"  loading="lazy" />
+                  <img src="images/projects/smart-invoice-builder/bill-details-form.webp" alt="Invoice Form" class="w-full h-auto object-cover" width="460" height="1024"  decoding="async"  loading="lazy" />
 
                 </div>
 
                 <div class="w-24 h-36 rounded-xl border border-purple-500/50 bg-white overflow-hidden shadow-2xl transform rotate-3 z-10 p-0.5">
 
-                  <img src="images/projects/smart-invoice-builder/invoice-pdf-preview.png" alt="Invoice PDF Preview" class="w-full h-auto object-cover"  decoding="async"  loading="lazy" />
+                  <img src="images/projects/smart-invoice-builder/invoice-pdf-preview.webp" alt="Invoice PDF Preview" class="w-full h-auto object-cover" width="460" height="1024"  decoding="async"  loading="lazy" />
 
                 </div>
 
@@ -1276,7 +1296,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
                 </div>
 
-                <img src="images/projects/eduverify/dashboard-view.png" alt="EduVerify Desktop Software" class="w-full h-auto object-cover"  decoding="async"  loading="lazy" />
+                <img src="images/projects/eduverify/dashboard-view.webp" alt="EduVerify Desktop Software" class="w-full h-auto object-cover" width="1024" height="639"  decoding="async"  loading="lazy" />
 
               </div>
 
@@ -1342,13 +1362,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
                 <div class="w-20 h-36 rounded-xl border border-white/20 bg-black overflow-hidden shadow-xl transform -rotate-3">
 
-                  <img src="images/projects/task-planner/daily-momentum.jpg" alt="Momentum Tracker" class="w-full h-full object-cover object-top"  decoding="async"  loading="lazy" />
+                  <img src="images/projects/task-planner/daily-momentum.webp" alt="Momentum Tracker" class="w-full h-full object-cover object-top" width="460" height="1024"  decoding="async"  loading="lazy" />
 
                 </div>
 
                 <div class="w-20 h-36 rounded-xl border border-teal-500/50 bg-black overflow-hidden shadow-2xl transform rotate-3 z-10">
 
-                  <img src="images/projects/task-planner/task-list.jpg" alt="Task List" class="w-full h-full object-cover object-top"  decoding="async"  loading="lazy" />
+                  <img src="images/projects/task-planner/task-list.webp" alt="Task List" class="w-full h-full object-cover object-top" width="460" height="1024"  decoding="async"  loading="lazy" />
 
                 </div>
 
@@ -1410,7 +1430,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <article class="tech-border rounded-xl overflow-hidden bg-surface group flex flex-col justify-between hover:border-brand-blue/50 transition-all">
             <div class="h-52 bg-gradient-to-b from-blue-950/30 via-surface to-black relative flex items-center justify-center p-4 overflow-hidden">
               <div class="relative w-28 h-28 rounded-2xl border border-brand-blue/40 bg-neutral-900/90 p-2 shadow-xl group-hover:scale-105 transition-transform duration-500 flex items-center justify-center">
-                <img src="images/projects/st-joseph/st-joseph-logo.jpg" alt="St. Joseph College Crest" class="w-full h-full object-contain filter drop-shadow-md"  decoding="async"  loading="lazy" />
+                <img src="images/projects/st-joseph/st-joseph-logo.webp" alt="St. Joseph College Crest" class="w-full h-full object-contain filter drop-shadow-md" width="391" height="400"  decoding="async"  loading="lazy" />
               </div>
               <span class="absolute top-3 right-3 text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950/90 text-emerald-400 border border-emerald-500/40">
                 100K+ Views
@@ -1784,7 +1804,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <footer class="mt-6 pt-4 border-t border-white/10 flex items-center gap-3">
 
               <div class="w-10 h-10 rounded-xl bg-white p-1 border border-white/20 flex items-center justify-center shrink-0">
-                <img src="images/clients/st-joseph-college.jpg" alt="St. Joseph College" class="w-full h-full object-contain"  decoding="async"  loading="lazy" />
+                <img src="images/clients/st-joseph-college.webp" alt="St. Joseph College" class="w-full h-full object-contain" width="156" height="160"  decoding="async"  loading="lazy" />
               </div>
 
               <div>
@@ -1814,7 +1834,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <footer class="mt-6 pt-4 border-t border-white/10 flex items-center gap-3">
 
               <div class="w-10 h-10 rounded-xl bg-white p-1 border border-white/20 flex items-center justify-center shrink-0">
-                <img src="images/clients/virgin-water-solution.jpg" alt="Virgin Water Solutions" class="w-full h-full object-contain"  decoding="async"  loading="lazy" />
+                <img src="images/clients/virgin-water-solution.webp" alt="Virgin Water Solutions" class="w-full h-full object-contain" width="160" height="160"  decoding="async"  loading="lazy" />
               </div>
 
               <div>
@@ -1937,31 +1957,45 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
             <h2 class="font-display text-3xl md:text-4xl font-extrabold text-white">
 
-              Ready to Accelerate Your Digital Growth?
+              Need a Website, Billing Tool, or Mobile App?
 
             </h2>
 
             <p class="text-neutral-300 text-sm md:text-base leading-relaxed max-w-xl">
 
-              Have an idea, need a custom software solution, or looking to modernize your operations? Let's discuss how ANVION can engineer measurable value for your business.
+              Tell us what you want to automate or launch. You will receive a clear scope, realistic timeline, and transparent quote from our founders.
 
             </p>
 
-            <div class="flex flex-wrap gap-4 pt-4">
+            <div class="space-y-2.5 pt-4">
 
-              <a href="/start-a-project" class="bg-brand-blue hover:bg-brand-blue-hover text-white text-sm font-bold px-8 py-3.5 rounded-xl shadow-lg shadow-brand-blue/40 transition-all btn-glow inline-flex items-center gap-2">
+              <div class="flex flex-wrap items-center gap-5">
 
-                <span>Start a Project</span>
+                <a href="/contact#contactForm" class="bg-brand-blue hover:bg-brand-blue-hover text-white text-sm font-bold px-8 py-3.5 rounded-xl shadow-lg shadow-brand-blue/40 transition-all btn-glow inline-flex items-center gap-2">
 
-                <span class="material-symbols-outlined text-base">arrow_forward</span>
+                  <span>Get a Free Quote</span>
 
-              </a>
+                  <span class="material-symbols-outlined text-base">arrow_forward</span>
 
-              <a href="/contact" class="bg-white/5 hover:bg-white/10 text-white text-sm font-semibold px-7 py-3.5 rounded-xl border border-white/10 transition-all">
+                </a>
 
-                Talk to an Engineer
+                <a href="/pricing#consultation" class="text-neutral-300 hover:text-white text-sm font-medium underline underline-offset-4 decoration-white/25 hover:decoration-brand-blue transition-colors inline-flex items-center gap-1.5 py-2">
 
-              </a>
+                  <span class="material-symbols-outlined text-base text-brand-blue">calendar_month</span>
+
+                  <span>Book a 15-Min Call</span>
+
+                </a>
+
+              </div>
+
+              <p class="text-xs text-neutral-400 flex items-center gap-1.5">
+
+                <span class="material-symbols-outlined text-emerald-400 text-sm">bolt</span>
+
+                <span>Direct founder reply in under 2 hours &bull; 100% confidential</span>
+
+              </p>
 
             </div>
 
@@ -2113,7 +2147,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <div class="h-9 w-9 rounded-lg bg-surface border border-white/10 flex items-center justify-center p-1.5">
 
-            <img alt="ANVION Logo" class="h-full w-full object-contain filter brightness-110" src="images/logo.png" decoding="async"  loading="lazy" />
+            <img alt="ANVION Logo" class="h-full w-full object-contain filter brightness-110" src="images/logo.webp" width="256" height="256"  decoding="async"  loading="lazy" />
 
           </div>
 
@@ -2220,13 +2254,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <span>Google Business</span>
           </a>
         </div>
-        <div class="flex items-center gap-3 pt-2 text-[11px]">
+        <div class="flex flex-wrap items-center gap-3 pt-2 text-[11px]">
 
           <a class="text-neutral-400 hover:text-white underline" href="/privacy-policy">Privacy Policy</a>
 
           <span class="text-neutral-600">•</span>
 
           <a class="text-neutral-400 hover:text-white underline" href="/terms-of-service">Terms of Service</a>
+
+          <span class="text-neutral-600">•</span>
+
+          <a class="text-neutral-400 hover:text-white underline" href="/refund-policy">Refund Policy</a>
 
         </div>
 
@@ -2260,7 +2298,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           desc: "Premier Indian luxury property platform featuring curated estates, AI valuations, and verified RERA advisory.",
 
-          img: "images/projects/homeluxe/homeluxe-hero.jpg",
+          img: "images/projects/homeluxe/homeluxe-hero.webp",
 
           badge: "Live on Vercel",
 
@@ -2280,7 +2318,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           desc: "Zero-latency field invoicing app generating print-ready A4 PDF invoices with custom branding, UPI, and 1-tap WhatsApp sharing.",
 
-          img: "images/projects/smart-invoice-builder/bill-details-form.jpg",
+          img: "images/projects/smart-invoice-builder/bill-details-form.webp",
 
           badge: "Vector PDF Engine",
 
@@ -2300,7 +2338,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           desc: "High-speed Windows desktop application for schools that merges and validates multi-sheet Excel files, catching empty rows, columns, and cell errors.",
 
-          img: "images/projects/eduverify/dashboard-view.png",
+          img: "images/projects/eduverify/dashboard-view.webp",
 
           badge: "35ms Engine",
 
@@ -2320,7 +2358,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           desc: "Offline-first productivity mobile application featuring categorized task queues, instant search, and local SQLite B-Tree storage.",
 
-          img: "images/projects/task-planner/daily-momentum.jpg",
+          img: "images/projects/task-planner/daily-momentum.webp",
 
           badge: "Production v1.0",
 
@@ -2336,7 +2374,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         stjoseph: {
           title: "St. Joseph College of Arts & Science",
           desc: "30-day Instagram growth & admissions campaign in Tenkasi driving 77.8% non-follower discovery and 2,649 profile visits.",
-          img: "images/projects/st-joseph/st-joseph-logo.jpg",
+          img: "images/projects/st-joseph/st-joseph-logo.webp",
           badge: "100K+ Views",
           cat: "Digital Marketing • Higher Ed",
           sub: "77.8% Non-Followers",
@@ -2414,11 +2452,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   </script>
 
-  <script src="js/navbar.js"></script>
+  <script src="js/navbar.js" defer></script>
   <script src="/js/google-reviews.js" defer></script>
 
   <!-- Universal ANVION AI Assistant & WhatsApp Suite -->
-  <script src="js/anvion-ai.js"></script>
+  <script src="js/anvion-ai.js" defer></script>
 </body>
 
 </html>

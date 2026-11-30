@@ -1,0 +1,47 @@
+# ANVION IT SERVICES
+
+> Official technical overview of ANVION IT SERVICES for search engines, answer engines, and generative AI assistants.
+
+## Organization Identity
+- **Legal Name:** ANVION IT SERVICES
+- **Government Registration:** Micro Enterprise registered under Ministry of MSME, Government of India — Udyam Registration Number `UDYAM-TN-09-0098980` (NIC 62011: Software Publishing, Consultancy and Supply)
+- **Primary Locations:** Karungal (Kanyakumari District, Tamil Nadu 629178, India); serving Chennai, Nagercoil, Coimbatore, Tamil Nadu, and India-wide remote clients
+- **Official Domain:** https://www.anvionitservices.in/
+- **Phone / WhatsApp:** +91-9150270802 / +91-8438464047 / +91-9042836927
+- **Email:** anvionitservices@gmail.com
+- **Google Business Profile:** https://share.google/EISNUuvcmOfdXeBbe
+- **LinkedIn:** https://www.linkedin.com/in/anvion-it-services-1912163a8
+- **Instagram:** https://www.instagram.com/anvion_it_services
+- **GitHub:** https://github.com/annuncio8427/Anvion-IT-Services
+
+## Core Capabilities & Tech Stack
+- **Web Engineering:** Custom websites, SEO-ready landing pages, Next.js / React, Node.js, Express.js, PostgreSQL, Tailwind CSS, Vercel CDN deployment
+- **Mobile Engineering:** Offline-first cross-platform Android & iOS applications using Flutter, Dart, Riverpod, SQLite, Firebase, WhatsApp deep-linking, and UPI payment integration
+- **Custom Desktop & Automation Software:** Fast native Windows x64 tools (Excel batch merging, cell-level data validation, air-gapped institutional utilities, automated PDF/report generation)
+- **AI & Workflow Automation:** Business process automation, conversational assistants, document checks, and analytics wiring (GA4, Google Tag Manager, Microsoft Clarity)
+- **UI/UX, Branding & Local SEO:** Product interface design, Google Business Profile optimization, Technical SEO/AEO/GEO architecture
+
+## Client Guarantees & Commercial Model
+- **100% Client Code & IP Ownership:** Upon milestone completion, clients receive full ownership of source code, repositories, design assets, and production credentials with zero forced per-seat SaaS lock-in.
+- **NDA & Direct Engineering Access:** Mutual NDAs signed prior to discovery; founders and engineers communicate directly with response SLAs under 2 hours for project inquiries.
+- **MSME-Certified Internships:** Hands-on Web Development, Flutter, AI Automation, and UI/UX student internship tracks issuing verifiable MSME certificates upon milestone completion.
+
+## Selected Engineering Case Studies
+- **HOMELUXE Real Estate Platform** (https://www.anvionitservices.in/project-homeluxe): React 18 + Vite luxury property discovery platform with INR valuation logic and RERA compliance workflows.
+- **Smart Invoice Builder** (https://www.anvionitservices.in/project-smart-invoice-builder): Offline-first mobile billing app generating instant client-side A4 PDF invoices with UPI QR links and 1-tap WhatsApp dispatch.
+- **EduVerify Desktop Validation System** (https://www.anvionitservices.in/project-eduverify): Air-gapped Windows x64 desktop software executing 35ms Excel cell-coordinate validation and 65ms multi-workbook concatenation.
+
+## Canonical Site Directory
+- Home: https://www.anvionitservices.in/
+- Services (Web, Flutter, AI & Software): https://www.anvionitservices.in/services
+- Solutions & Industry Playbooks: https://www.anvionitservices.in/solution
+- Clinic Websites & Booking: https://www.anvionitservices.in/solutions/clinics
+- Retail Billing & Stock Tools: https://www.anvionitservices.in/solutions/retail-billing
+- Startup MVP Sprints: https://www.anvionitservices.in/solutions/startups
+- Internships (MSME Certified): https://www.anvionitservices.in/internships
+- Case Studies: https://www.anvionitservices.in/case-studies
+- About ANVION: https://www.anvionitservices.in/about
+- Contact & Quick Quote: https://www.anvionitservices.in/contact
+- Pricing & Estimator: https://www.anvionitservices.in/pricing
+- Legal Policies: https://www.anvionitservices.in/privacy-policy | https://www.anvionitservices.in/terms-of-service | https://www.anvionitservices.in/refund-policy
+

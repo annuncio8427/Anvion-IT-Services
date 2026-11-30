@@ -267,6 +267,132 @@ code {
   }
 }
 
+/* Sticky Mobile Action Bar & Floating Dock Coordination */
+#anvionMobileActionBar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  body:has(#anvionMobileActionBar) {
+    padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+  }
+
+  #anvionMobileActionBar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9998;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem;
+    padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom));
+    background: rgba(9, 11, 16, 0.96);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.65);
+  }
+
+  #anvionMobileActionBar .anvion-mobile-cta {
+    min-height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border-radius: 0.75rem;
+    padding: 0.625rem 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+
+  #anvionMobileActionBar .anvion-mobile-cta:active {
+    transform: scale(0.98);
+  }
+
+  #anvionMobileActionBar .anvion-mobile-cta-call {
+    background: #007bff;
+    color: #ffffff;
+    box-shadow: 0 6px 18px rgba(0, 123, 255, 0.35);
+  }
+
+  #anvionMobileActionBar .anvion-mobile-cta-whatsapp {
+    background: #25d366;
+    color: #052e16;
+    font-weight: 800;
+    box-shadow: 0 6px 18px rgba(37, 211, 102, 0.28);
+  }
+
+  /* Keep AI launcher cleanly above the sticky bar and avoid duplicate WhatsApp button on phones */
+  body:has(#anvionMobileActionBar) #anvionCommunicationSuite {
+    bottom: calc(4.75rem + env(safe-area-inset-bottom)) !important;
+    right: max(0.75rem, env(safe-area-inset-right)) !important;
+  }
+
+  body:has(#anvionMobileActionBar) #anvionWhatsAppFloat {
+    display: none !important;
+  }
+
+  body:has(#anvionMobileActionBar) #anvionAiWindow {
+    max-height: calc(100dvh - 6.5rem);
+  }
+
+  /* Dial back heavy GPU blurs, ambient glows, and infinite pulses on mid-range mobile devices */
+  .hero-glow,
+  .ambient-orb,
+  [class*="blur-[100px]"],
+  [class*="blur-[140px]"],
+  [class*="blur-[150px]"] {
+    display: none !important;
+  }
+
+  header,
+  .glass-panel,
+  .glass-dropdown,
+  .glass-chip,
+  .glass-card,
+  [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .animate-pulse,
+  .animate-ping,
+  .animate-bounce {
+    animation: none !important;
+  }
+
+  a,
+  button,
+  .tech-border,
+  .service-card,
+  .project-card {
+    transition-duration: 0.12s !important;
+  }
+}
+
+/* Reserve exact 1em icon bounds before Material Symbols font swaps in (eliminates button CLS) */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+/* Skip offscreen layout and paint work on long pages until scrolled into view */
+main > section:nth-of-type(n+2),
+footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 650px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

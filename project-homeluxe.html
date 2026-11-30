@@ -6,39 +6,16 @@
   <title>HOMELUXE Luxury Real Estate - Case Study | ANVION IT SERVICES</title>
   
   <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="stylesheet" href="/css/tailwind.min.css"/>
   
   <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
   
   <!-- Custom Modern Stylesheet -->
   <link rel="stylesheet" href="css/custom-styles.css"/>
 
-  <script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            "surface": "#0E1015",
-            "surface-low": "#08090C",
-            "surface-card": "#12141C",
-            "surface-border": "rgba(255, 255, 255, 0.1)",
-            "brand-blue": "#00A3FF",
-            "brand-gold": "#D4AF37",
-            "brand-teal": "#2DD4BF"
-          },
-          fontFamily: {
-            sans: ["Inter", "sans-serif"],
-            display: ["Plus Jakarta Sans", "sans-serif"],
-            serif: ["Playfair Display", "serif"]
-          }
-        }
-      }
-    };
-  </script>
-</head>
+  </head>
 
 <body class="bg-surface-low text-[#E3E2E7] font-sans antialiased min-h-screen flex flex-col relative overflow-x-hidden selection:bg-brand-blue selection:text-white mesh-bg">
 
@@ -52,7 +29,7 @@
       <div class="flex items-center gap-4">
         <a href="index.html" class="flex items-center gap-3 group">
           <div class="h-10 w-10 rounded-lg bg-surface border border-white/10 flex items-center justify-center p-1.5 group-hover:border-brand-blue transition-colors">
-            <img src="images/logo.png" alt="ANVION Logo" class="h-full w-full object-contain filter brightness-110"/>
+            <img src="images/logo.webp" alt="ANVION Logo" class="h-full w-full object-contain filter brightness-110" width="256" height="256" />
           </div>
           <span class="font-display font-extrabold text-xl tracking-tight text-white group-hover:text-brand-blue transition-colors">ANVION</span>
         </a>
@@ -126,22 +103,25 @@
             </div>
           </div>
 
-          <div class="flex flex-wrap gap-4 pt-4">
-            <a href="https://homeluxe-real-estate-umber.vercel.app/" target="_blank" rel="noopener noreferrer" class="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-extrabold text-sm px-7 py-3.5 rounded-xl shadow-lg shadow-amber-500/25 transition-all inline-flex items-center gap-2">
-              <span>Explore Live Platform</span>
-              <span class="material-symbols-outlined text-base">open_in_new</span>
-            </a>
-            <a href="https://wa.me/919150270802" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm px-6 py-3.5 rounded-xl shadow-lg shadow-emerald-600/20 transition-all inline-flex items-center gap-2">
-              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.04-1.077-.077-.282-.086-.632-.23-1.092-.432-1.928-.844-3.177-2.803-3.275-2.933-.095-.128-.778-1.036-.778-1.975 0-.94.492-1.403.666-1.597.174-.194.38-.243.507-.243.127 0 .254.002.366.007.119.006.277-.045.433.329.162.388.552 1.345.602 1.442.049.097.082.212.016.34-.065.13-.098.21-.194.321-.097.112-.204.25-.292.336-.098.096-.2.2-.086.396.114.195.508.839 1.09 1.357.75.669 1.382.876 1.578.973.196.098.312.083.428-.05.116-.134.494-.576.626-.774.133-.198.265-.165.446-.098.181.066 1.149.542 1.347.64.198.099.33.148.379.231.049.083.049.48-.095.885zM12 2C6.477 2 2 6.477 2 12c0 1.891.524 3.661 1.434 5.176L2 22l4.982-1.309A9.957 9.957 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18.2c-1.637 0-3.167-.47-4.464-1.282l-.32-.2-2.957.776.79-2.883-.21-.334A8.175 8.175 0 013.8 12c0-4.521 3.679-8.2 8.2-8.2 4.521 0 8.2 3.679 8.2 8.2 0 4.521-3.679 8.2-8.2 8.2z"/></svg>
-              <span>Build Real Estate App</span>
-            </a>
+          <div class="space-y-2.5 pt-4">
+            <div class="flex flex-wrap items-center gap-5">
+              <a href="contact.html#contactForm" class="bg-brand-blue hover:bg-brand-blue-hover text-white font-extrabold text-sm px-7 py-3.5 rounded-xl shadow-lg shadow-brand-blue/30 btn-glow transition-all inline-flex items-center gap-2">
+                <span>Get a Free Quote</span>
+                <span class="material-symbols-outlined text-base">arrow_forward</span>
+              </a>
+              <a href="https://homeluxe-real-estate-umber.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:text-amber-200 font-medium text-sm underline underline-offset-4 decoration-amber-400/30 transition-colors inline-flex items-center gap-1.5 py-2">
+                <span>Explore Live Site</span>
+                <span class="material-symbols-outlined text-base">open_in_new</span>
+              </a>
+            </div>
+            <p class="text-xs text-neutral-400">Direct founder reply in under 2 hours &bull; No obligation</p>
           </div>
         </div>
 
         <!-- Hero Visual Showcase -->
         <div class="lg:w-2/5 relative">
           <div class="relative rounded-2xl overflow-hidden border border-amber-500/30 shadow-2xl shadow-amber-500/10 group">
-            <img src="images/projects/homeluxe/homeluxe-hero.jpg" alt="HomeLuxe Luxury Villa Hero" class="w-full h-80 sm:h-96 object-cover object-center group-hover:scale-105 transition-transform duration-700"/>
+            <img src="images/projects/homeluxe/homeluxe-hero.webp" alt="HomeLuxe Luxury Villa Hero" class="w-full h-80 sm:h-96 object-cover object-center group-hover:scale-105 transition-transform duration-700" width="720" height="480" />
             <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"></div>
             <div class="absolute bottom-5 left-5 right-5 p-4 rounded-xl bg-black/70 backdrop-blur-md border border-white/10">
               <div class="flex items-center justify-between text-xs">
@@ -154,6 +134,25 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- Semantic Case Study Summary (GEO) -->
+    <section class="py-12 px-6 md:px-12 max-w-7xl mx-auto border-b border-white/10" aria-label="Case Study Summary">
+      <article class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <section class="p-6 rounded-2xl bg-surface-card border border-white/10">
+          <h2 class="text-xs font-mono uppercase tracking-wider text-amber-400 font-bold mb-2">Problem</h2>
+          <p class="text-sm text-neutral-300 leading-relaxed">Luxury property buyers across Indian metro markets faced inconsistent RERA disclosure clarity, slow static catalogs, and manual Crore/Lakh price comparisons.</p>
+        </section>
+        <section class="p-6 rounded-2xl bg-surface-card border border-white/10">
+          <h2 class="text-xs font-mono uppercase tracking-wider text-brand-blue font-bold mb-2">Tech Stack</h2>
+          <p class="text-sm text-neutral-300 leading-relaxed">React 18, TypeScript, Vite SPA architecture, Tailwind CSS design tokens, dynamic Indian INR formatting, and Vercel Global Edge CDN.</p>
+        </section>
+        <section class="p-6 rounded-2xl bg-surface-card border border-white/10">
+          <h2 class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-bold mb-2">Outcome</h2>
+          <p class="text-sm text-neutral-300 leading-relaxed">Deployed an interactive property discovery experience with RERA compliance workflows, valuation modeling tools, and direct concierge routing.</p>
+          <!-- TODO: Add verified metric -->
+        </section>
+      </article>
     </section>
 
     <!-- Photo Gallery Showcase -->
@@ -178,7 +177,7 @@
         <!-- Card 1: Sea-Facing Sky Mansion -->
         <div class="tech-border rounded-2xl overflow-hidden bg-surface-card hover:border-amber-400/50 transition-all duration-300 group">
           <div class="h-60 relative overflow-hidden">
-            <img src="images/projects/homeluxe/homeluxe-sky-mansion.jpg" alt="5 BHK Sea-Facing Sky Mansion Worli Mumbai" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+            <img src="images/projects/homeluxe/homeluxe-sky-mansion.webp" alt="5 BHK Sea-Facing Sky Mansion Worli Mumbai" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" width="900" height="597" />
             <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/80 backdrop-blur-md text-[10px] font-bold text-amber-400 border border-amber-500/30">MUMBAI &bull; WORLI</span>
             <span class="absolute bottom-3 right-3 px-3 py-1 rounded-lg bg-black/80 backdrop-blur-md text-xs font-mono font-bold text-white border border-white/10">&#8377; 48.0 Cr</span>
           </div>
@@ -196,7 +195,7 @@
         <!-- Card 2: Coastal Villa -->
         <div class="tech-border rounded-2xl overflow-hidden bg-surface-card hover:border-amber-400/50 transition-all duration-300 group">
           <div class="h-60 relative overflow-hidden">
-            <img src="images/projects/homeluxe/homeluxe-coastal-villa.jpg" alt="4 BHK Luxury Coastal Villa Goa" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+            <img src="images/projects/homeluxe/homeluxe-coastal-villa.webp" alt="4 BHK Luxury Coastal Villa Goa" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" width="900" height="600" />
             <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/80 backdrop-blur-md text-[10px] font-bold text-amber-400 border border-amber-500/30">GOA &bull; CANDOLIM</span>
             <span class="absolute bottom-3 right-3 px-3 py-1 rounded-lg bg-black/80 backdrop-blur-md text-xs font-mono font-bold text-white border border-white/10">&#8377; 18.5 Cr</span>
           </div>
@@ -214,7 +213,7 @@
         <!-- Card 3: Golf Course Villa -->
         <div class="tech-border rounded-2xl overflow-hidden bg-surface-card hover:border-amber-400/50 transition-all duration-300 group">
           <div class="h-60 relative overflow-hidden">
-            <img src="images/projects/homeluxe/homeluxe-golf-villa.jpg" alt="4 BHK Luxury Golf Course Villa Delhi NCR" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+            <img src="images/projects/homeluxe/homeluxe-golf-villa.webp" alt="4 BHK Luxury Golf Course Villa Delhi NCR" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" width="900" height="600" />
             <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/80 backdrop-blur-md text-[10px] font-bold text-amber-400 border border-amber-500/30">DELHI NCR &bull; GOLF COURSE RD</span>
             <span class="absolute bottom-3 right-3 px-3 py-1 rounded-lg bg-black/80 backdrop-blur-md text-xs font-mono font-bold text-white border border-white/10">&#8377; 22.0 Cr</span>
           </div>
@@ -232,7 +231,7 @@
         <!-- Card 4: Modern High-Rise -->
         <div class="tech-border rounded-2xl overflow-hidden bg-surface-card hover:border-amber-400/50 transition-all duration-300 group">
           <div class="h-60 relative overflow-hidden">
-            <img src="images/projects/homeluxe/homeluxe-modern-highrise.jpg" alt="3 BHK Modern High-Rise Apartment Bengaluru" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+            <img src="images/projects/homeluxe/homeluxe-modern-highrise.webp" alt="3 BHK Modern High-Rise Apartment Bengaluru" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" width="900" height="1200" />
             <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/80 backdrop-blur-md text-[10px] font-bold text-amber-400 border border-amber-500/30">BENGALURU &bull; WHITEFIELD</span>
             <span class="absolute bottom-3 right-3 px-3 py-1 rounded-lg bg-black/80 backdrop-blur-md text-xs font-mono font-bold text-white border border-white/10">&#8377; 5.2 Cr</span>
           </div>
@@ -250,7 +249,7 @@
         <!-- Card 5: Backwaterfront Estate -->
         <div class="tech-border rounded-2xl overflow-hidden bg-surface-card hover:border-amber-400/50 transition-all duration-300 group">
           <div class="h-60 relative overflow-hidden">
-            <img src="images/projects/homeluxe/homeluxe-backwater-estate.jpg" alt="4 BHK Backwaterfront Luxury Estate Kochi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+            <img src="images/projects/homeluxe/homeluxe-backwater-estate.webp" alt="4 BHK Backwaterfront Luxury Estate Kochi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" width="900" height="1125" />
             <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/80 backdrop-blur-md text-[10px] font-bold text-amber-400 border border-amber-500/30">KOCHI &bull; MARINE DRIVE</span>
             <span class="absolute bottom-3 right-3 px-3 py-1 rounded-lg bg-black/80 backdrop-blur-md text-xs font-mono font-bold text-white border border-white/10">&#8377; 14.5 Cr</span>
           </div>
@@ -268,7 +267,7 @@
         <!-- Card 6: Designer Interiors & Architecture -->
         <div class="tech-border rounded-2xl overflow-hidden bg-surface-card hover:border-amber-400/50 transition-all duration-300 group">
           <div class="h-60 relative overflow-hidden">
-            <img src="images/projects/homeluxe/homeluxe-interior-living.jpg" alt="HomeLuxe Luxury Interiors and Architecture" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+            <img src="images/projects/homeluxe/homeluxe-interior-living.webp" alt="HomeLuxe Luxury Interiors and Architecture" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" width="900" height="675" />
             <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/80 backdrop-blur-md text-[10px] font-bold text-amber-400 border border-amber-500/30">CURATED DESIGN</span>
             <span class="absolute bottom-3 right-3 px-3 py-1 rounded-lg bg-black/80 backdrop-blur-md text-xs font-mono font-bold text-white border border-white/10">360&deg; Spatial</span>
           </div>
@@ -421,17 +420,18 @@
         <p class="text-neutral-300 text-base max-w-xl mx-auto">
           From custom high-end marketplaces and CRM integrations to interactive AI valuation tools, ANVION delivers digital experiences that captivate buyers.
         </p>
-        <div class="flex flex-wrap justify-center gap-4 pt-4">
-          <a href="start-a-project.html" class="bg-brand-blue hover:bg-brand-blue-hover text-white font-bold text-sm px-8 py-3.5 rounded-xl shadow-lg shadow-brand-blue/30 transition-all btn-glow">
-            Start a Project Request
-          </a>
-          <a href="https://wa.me/919150270802" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm px-8 py-3.5 rounded-xl shadow-lg shadow-emerald-600/30 transition-all inline-flex items-center gap-2">
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.04-1.077-.077-.282-.086-.632-.23-1.092-.432-1.928-.844-3.177-2.803-3.275-2.933-.095-.128-.778-1.036-.778-1.975 0-.94.492-1.403.666-1.597.174-.194.38-.243.507-.243.127 0 .254.002.366.007.119.006.277-.045.433.329.162.388.552 1.345.602 1.442.049.097.082.212.016.34-.065.13-.098.21-.194.321-.097.112-.204.25-.292.336-.098.096-.2.2-.086.396.114.195.508.839 1.09 1.357.75.669 1.382.876 1.578.973.196.098.312.083.428-.05.116-.134.494-.576.626-.774.133-.198.265-.165.446-.098.181.066 1.149.542 1.347.64.198.099.33.148.379.231.049.083.049.48-.095.885zM12 2C6.477 2 2 6.477 2 12c0 1.891.524 3.661 1.434 5.176L2 22l4.982-1.309A9.957 9.957 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18.2c-1.637 0-3.167-.47-4.464-1.282l-.32-.2-2.957.776.79-2.883-.21-.334A8.175 8.175 0 013.8 12c0-4.521 3.679-8.2 8.2-8.2 4.521 0 8.2 3.679 8.2 8.2 0 4.521-3.679 8.2-8.2 8.2z"/></svg>
-            <span>WhatsApp Discussion</span>
-          </a>
-          <a href="contact.html" class="bg-white/5 border border-white/10 text-white font-semibold text-sm px-8 py-3.5 rounded-xl hover:bg-white/10 transition-all">
-            Contact Technical Team
-          </a>
+        <div class="space-y-2.5 pt-4">
+          <div class="flex flex-wrap items-center justify-center gap-5">
+            <a href="contact.html#contactForm" class="bg-brand-blue hover:bg-brand-blue-hover text-white font-bold text-sm px-8 py-3.5 rounded-xl shadow-lg shadow-brand-blue/30 transition-all btn-glow inline-flex items-center gap-2">
+              <span>Get a Free Quote</span>
+              <span class="material-symbols-outlined text-base">arrow_forward</span>
+            </a>
+            <a href="https://wa.me/919150270802" target="_blank" rel="noopener noreferrer" class="text-neutral-300 hover:text-white font-medium text-sm underline underline-offset-4 decoration-white/25 transition-colors inline-flex items-center gap-1.5 py-2">
+              <span class="material-symbols-outlined text-base text-emerald-400">chat</span>
+              <span>WhatsApp Chat</span>
+            </a>
+          </div>
+          <p class="text-xs text-neutral-400">Direct founder reply in under 2 hours</p>
         </div>
       </div>
     </section>
@@ -444,7 +444,7 @@
       <div class="flex flex-col gap-stack-sm">
         <div class="flex items-center gap-3">
           <div class="h-9 w-9 rounded-lg bg-surface border border-white/10 flex items-center justify-center p-1.5">
-            <img alt="ANVION Logo" class="h-full w-full object-contain filter brightness-110" src="images/logo.png"/>
+            <img alt="ANVION Logo" class="h-full w-full object-contain filter brightness-110" src="images/logo.webp" width="256" height="256" />
           </div>
           <span class="font-headline-md text-xl font-bold text-on-surface">ANVION IT SERVICES</span>
         </div>
@@ -499,10 +499,12 @@
             <span>Google Business</span>
           </a>
         </div>
-        <div class="flex items-center gap-3 pt-2">
+        <div class="flex flex-wrap items-center gap-3 pt-2">
           <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-white transition-colors underline" href="privacy-policy.html">Privacy Policy</a>
           <span class="text-neutral-600">&bull;</span>
           <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-white transition-colors underline" href="terms-of-service.html">Terms of Service</a>
+          <span class="text-neutral-600">•</span>
+          <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-white transition-colors underline" href="refund-policy.html">Refund Policy</a>
         </div>
       </div>
     </div>
@@ -512,8 +514,8 @@
     </div>
   </footer>
 
-  <script src="js/navbar.js"></script>
+  <script src="js/navbar.js" defer></script>
   <!-- Universal ANVION AI Assistant & WhatsApp Suite -->
-  <script src="js/anvion-ai.js"></script>
+  <script src="js/anvion-ai.js" defer></script>
 </body>
 </html>

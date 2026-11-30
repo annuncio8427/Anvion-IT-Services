@@ -72,7 +72,7 @@ test('Vercel uses the root Express app and runs the asset build', () => {
 test('Vercel build prepares public pages and browser assets', () => {
   assert.ok(packageJson.scripts.build.includes('npm run prepare:vercel'));
   assert.ok(packageJson.scripts['prepare:vercel'].includes('scripts/prepare-vercel.mjs'));
-  assert.ok(prepareScript.includes("['images', 'js', 'admin']"));
+  assert.ok(prepareScript.includes("['images', 'js', 'admin', 'solutions']"));
   assert.ok(prepareScript.includes("const cssSource = path.join(root, 'css')"));
   assert.ok(prepareScript.includes("path.extname(entry.name).toLowerCase() !== '.css'"));
   assert.ok(prepareScript.includes('injectMobileStyles(output)'));
@@ -248,12 +248,14 @@ test('Build helpers rewrite links safely, improve image loading, and inject conv
   assert.ok(prepareScript.includes('new RegExp') === false);
 });
 
-test('Homepage uses local project imagery and links to dedicated marketing and design pages', () => {
+test('Homepage uses local project imagery and outcome-focused hero CTA and trust guarantees', () => {
   const homepage = read('./public/index.html');
   assert.ok(!homepage.includes('images.openai.com'));
   assert.ok(homepage.includes('href="/digital-marketing"'));
   assert.ok(homepage.includes('href="/branding-ui-ux"'));
-  assert.ok(homepage.includes('Website, Mobile App'));
+  assert.ok(homepage.includes('Custom Websites, Billing Tools &amp; Mobile Apps Built for'));
+  assert.ok(homepage.includes('Get a Free Quote'));
+  assert.ok(homepage.includes('Direct founder reply in under 2 hours'));
   assert.ok(!homepage.includes('marquee-track'), 'Homepage should use static Featured Client Impact cards rather than a repeating marquee');
   assert.ok(homepage.includes('Featured Client Impact'));
   assert.ok(homepage.includes('https://www.linkedin.com/in/anvion-it-services-1912163a8'));
@@ -262,10 +264,52 @@ test('Homepage uses local project imagery and links to dedicated marketing and d
   assert.ok(homepage.includes('googleReviewsSection'));
   assert.ok(homepage.includes('/js/google-reviews.js'));
   assert.ok(!homepage.includes('Startup Founder'), 'Orphan testimonial footer fragment should be removed');
+
+  for (const formFile of [
+    './public/index.html',
+    './public/contact.html',
+    './public/start-a-project.html',
+    './public/pricing.html',
+    './public/careers.html',
+    './public/internships.html',
+    './public/blog.html',
+    './public/js/anvion-ai.js',
+  ]) {
+    const content = read(formFile);
+    assert.ok(
+      content.includes('Direct founder reply in under 2 hours'),
+      formFile + ' should include the response-time guarantee trust line'
+    );
+  }
+
   const contactHtml = read('./public/contact.html');
   assert.ok(contactHtml.includes('https://www.linkedin.com/in/anvion-it-services-1912163a8'));
   assert.ok(contactHtml.includes('https://www.instagram.com/anvion_it_services'));
   assert.ok(contactHtml.includes('https://share.google/EISNUuvcmOfdXeBbe'));
+
+  // Quick contact form must stay at strictly 3 fields, while Start a Project retains the 6-step builder
+  const contactFormMatch = contactHtml.match(/<form\s+id=["']contactForm["'][^>]*>([\s\S]*?)<\/form>/i);
+  assert.ok(contactFormMatch, 'contact.html should include #contactForm');
+  const formFields = [...contactFormMatch[1].matchAll(/<(?:input|select|textarea)\b/gi)];
+  assert.equal(formFields.length, 3, 'Quick contact form should have strictly 3 fields');
+  assert.ok(contactFormMatch[1].includes('id="contactName"'));
+  assert.ok(contactFormMatch[1].includes('id="contactPhone"'));
+  assert.ok(contactFormMatch[1].includes('id="contactProjectType"'));
+  assert.ok(!contactFormMatch[1].includes('<textarea'), 'Quick contact form should omit multi-line textarea');
+  assert.ok(!contactFormMatch[1].includes('type="email"'), 'Quick contact form should omit extra email field');
+  assert.ok(contactFormMatch[1].includes('href="/start-a-project"'));
+
+  // Sticky mobile action bar assets must include Call Now and WhatsApp
+  const aiWidgetJs = read('./public/js/anvion-ai.js');
+  assert.ok(aiWidgetJs.includes('anvionMobileActionBar'));
+  assert.ok(aiWidgetJs.includes('Call Now'));
+  assert.ok(aiWidgetJs.includes('tel:+919150270802'));
+  assert.ok(aiWidgetJs.includes('WhatsApp'));
+  assert.ok(aiWidgetJs.includes('https://wa.me/919150270802'));
+  assert.ok(mobileCss.includes('#anvionMobileActionBar'));
+
+  assert.ok(homepage.includes('href="/contact#contactForm"'), 'Homepage Get a Free Quote CTA should open quick contact form');
+  assert.ok(homepage.includes('href="/start-a-project"'), 'Homepage Start a Project link should point to the 6-step builder');
 });
 
 test('Lead conversion event only follows successful backend form responses', () => {
@@ -367,6 +411,43 @@ test('Express backend starts in Vercel mode and answers the health endpoint', as
     assert.equal(reviewsRes.status, 200);
     assert.equal(reviewsPayload.profileUrl, 'https://share.google/EISNUuvcmOfdXeBbe');
     assert.ok(Array.isArray(reviewsPayload.reviews));
+
+    // Verify 3-field quick contact submission succeeds without email/textarea
+    const quickContactRes = await fetch('http://127.0.0.1:' + address.port + '/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: 'Karungal Traders',
+        phone: '+91 9042836927',
+        service: 'Billing / Invoicing Tool',
+      }),
+    });
+    const quickContactPayload = await quickContactRes.json();
+    assert.equal(quickContactRes.status, 201);
+    assert.equal(quickContactPayload.success, true);
+
+    const invalidContactRes = await fetch('http://127.0.0.1:' + address.port + '/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: 'Missing Contact' }),
+    });
+    assert.equal(invalidContactRes.status, 400);
+
+    for (const nicheRoute of ['/solutions/clinics', '/solutions/retail-billing', '/solutions/startups']) {
+      const nicheRes = await fetch('http://127.0.0.1:' + address.port + nicheRoute);
+      const nicheHtml = await nicheRes.text();
+      assert.equal(nicheRes.status, 200, nicheRoute + ' must respond HTTP 200');
+      assert.ok(nicheHtml.includes('Direct founder reply in under 2 hours'), nicheRoute + ' must display response guarantee');
+    }
+
+    for (const legalRoute of ['/privacy-policy', '/terms-of-service', '/refund-policy', '/404']) {
+      const legalRes = await fetch('http://127.0.0.1:' + address.port + legalRoute);
+      const legalHtml = await legalRes.text();
+      assert.equal(legalRes.status, 200, legalRoute + ' must respond HTTP 200');
+      if (legalRoute === '/404') {
+        assert.ok(legalHtml.includes('href="/"') && legalHtml.includes('href="/services"') && legalHtml.includes('href="/contact"'));
+      }
+    }
   } finally {
     await new Promise((resolve, reject) => {
       serverInstance.close((error) => error ? reject(error) : resolve());
@@ -439,4 +520,163 @@ test('firestore rules enforce immutable audit logs and prevent role escalation',
   assert.ok(rules.includes("allow update, delete: if false;"));
   assert.ok(rules.includes("incoming().role == 'USER'"));
   assert.ok(rules.includes("Never allow modifying role or UID"));
+});
+
+test('niche landing pages are built, SEO-indexed, and linked across core entry pages', () => {
+  const sitemap = read('./public/sitemap.xml');
+  const slugs = ['clinics', 'retail-billing', 'startups'];
+
+  for (const slug of slugs) {
+    const file = `./public/solutions/${slug}.html`;
+    assert.ok(existsSync(new URL(file, import.meta.url)), `Missing built niche page ${file}`);
+    const html = read(file);
+    assert.ok(html.includes(`https://www.anvionitservices.in/solutions/${slug}`), `${slug} missing canonical URL`);
+    assert.ok(html.includes('"@type":"FAQPage"'), `${slug} missing FAQPage schema`);
+    assert.ok(html.includes('"@type":"Service"'), `${slug} missing Service schema`);
+    assert.ok(sitemap.includes(`https://www.anvionitservices.in/solutions/${slug}`), `sitemap.xml missing /solutions/${slug}`);
+  }
+
+  for (const entry of ['./public/index.html', './public/services.html', './public/solution.html']) {
+    const html = read(entry);
+    for (const slug of slugs) {
+      assert.ok(html.includes(`solutions/${slug}.html`) || html.includes(`/solutions/${slug}`), `${entry} must link to /solutions/${slug}`);
+    }
+  }
+});
+
+test('public pages precompile Tailwind CSS, size WebP images, and dial back mobile blurs', () => {
+  assert.ok(existsSync(new URL('./public/css/tailwind.min.css', import.meta.url)));
+  assert.ok(existsSync(new URL('./public/css/tailwind-classic.min.css', import.meta.url)));
+
+  const builtCustomCss = read('./public/css/custom-styles.css');
+  assert.ok(builtCustomCss.includes('@media (max-width: 767px)'));
+  assert.ok(builtCustomCss.includes('backdrop-filter: none'));
+  assert.ok(mobileCss.includes('.hero-glow'));
+  assert.ok(mobileCss.includes('animation: none'));
+
+  const indexHtml = read('./public/index.html');
+  assert.ok(indexHtml.includes('"@type":["Organization","ProfessionalService"]'));
+  assert.ok(indexHtml.includes('"@type":"WebSite"'));
+
+  for (const file of ['./public/index.html', './public/solutions/clinics.html', './public/contact.html', './public/start-a-project.html']) {
+    const html = read(file);
+    assert.ok(!html.includes('cdn.tailwindcss.com'), `${file} must not load blocking Tailwind CDN`);
+    assert.ok(html.includes('/css/tailwind.min.css'), `${file} must load precompiled Tailwind CSS`);
+    const imgTags = [...html.matchAll(/<img\b[^>]*>/gi)].map((m) => m[0]);
+    assert.ok(imgTags.length > 0, `${file} should contain images`);
+    for (const tag of imgTags) {
+      assert.ok(/\bwidth="/i.test(tag) && /\bheight="/i.test(tag), `${file} image missing width/height: ${tag}`);
+      assert.ok(/\.webp/i.test(tag), `${file} image not converted to WebP: ${tag}`);
+    }
+  }
+
+  assert.ok(indexHtml.includes('fetchpriority="high"'));
+  assert.ok(indexHtml.includes('loading="lazy"'));
+  assert.ok(vercelConfig.headers.some((rule) => rule.source === '/images/(.*)'));
+});
+
+test('legal compliance pages, custom 404 page, and Microsoft Clarity wiring are complete', () => {
+  const sitemap = read('./public/sitemap.xml');
+  const envExample = read('./.env.example');
+
+  assert.ok(envExample.includes('MICROSOFT_CLARITY_ID='));
+  assert.ok(prepareScript.includes('function injectMicrosoftClarity'));
+  assert.ok(prepareScript.includes('clarity.ms/tag/'));
+
+  assert.ok(existsSync(new URL('./public/refund-policy.html', import.meta.url)));
+  const refundHtml = read('./public/refund-policy.html');
+  assert.ok(refundHtml.includes('https://www.anvionitservices.in/refund-policy'));
+  assert.ok(refundHtml.includes('5 to 7 business days'));
+  assert.ok(sitemap.includes('https://www.anvionitservices.in/privacy-policy'));
+  assert.ok(sitemap.includes('https://www.anvionitservices.in/terms-of-service'));
+  assert.ok(sitemap.includes('https://www.anvionitservices.in/refund-policy'));
+
+  for (const file of [
+    './public/index.html',
+    './public/services.html',
+    './public/pricing.html',
+    './public/contact.html',
+    './public/digital-marketing.html',
+    './public/solutions/clinics.html',
+    './public/404.html',
+  ]) {
+    const html = read(file);
+    assert.ok(html.includes('/privacy-policy'), `${file} footer must link to /privacy-policy`);
+    assert.ok(html.includes('/terms-of-service'), `${file} footer must link to /terms-of-service`);
+    assert.ok(html.includes('/refund-policy'), `${file} footer must link to /refund-policy`);
+  }
+
+  const notFoundHtml = read('./public/404.html');
+  assert.ok(notFoundHtml.includes('href="/"'));
+  assert.ok(notFoundHtml.includes('href="/services"'));
+  assert.ok(notFoundHtml.includes('href="/contact"'));
+  assert.ok(notFoundHtml.includes('src="/images/logo.webp"'));
+  assert.ok(server.includes("res.status(404).sendFile(path.join(publicDir, '404.html'))"));
+});
+
+test('Phase 1-4 SEO, AEO ProfessionalService/FAQPage, GEO llms.txt, and strict JSON-LD integrity', async () => {
+  const { readdirSync } = await import('node:fs');
+  const robots = read('./public/robots.txt');
+  for (const bot of ['GPTBot', 'OAI-SearchBot', 'PerplexityBot', 'ClaudeBot']) {
+    assert.ok(robots.includes(`User-agent: ${bot}`), `robots.txt missing ${bot}`);
+  }
+  assert.ok(robots.includes('Disallow: /admin'));
+
+  const sitemap = read('./public/sitemap.xml');
+  assert.ok(sitemap.includes('<lastmod>'), 'sitemap.xml must include <lastmod>');
+  assert.ok(sitemap.includes('<changefreq>'), 'sitemap.xml must include <changefreq>');
+  assert.ok(sitemap.includes('<priority>'), 'sitemap.xml must include <priority>');
+  assert.ok(!sitemap.includes('/service-details</loc>'), 'Non-canonical /service-details should be excluded from sitemap');
+
+  const serviceDetailsHtml = read('./public/service-details.html');
+  assert.ok(serviceDetailsHtml.includes('<link rel="canonical" href="https://www.anvionitservices.in/services">'));
+
+  const servicesHtml = read('./public/services.html');
+  assert.ok(servicesHtml.includes('<title>Web, Flutter App &amp; AI Software Development in Tamil Nadu | ANVION IT Services</title>'));
+  assert.ok(servicesHtml.includes('"@type":"FAQPage"'));
+  assert.ok(servicesHtml.includes('<h3 class="text-sm font-bold text-inherit pr-4">'));
+
+  const internshipsHtml = read('./public/internships.html');
+  assert.ok(internshipsHtml.includes('<title>Web &amp; Flutter IT Internships in Tamil Nadu (MSME Certified) | ANVION</title>'));
+  assert.ok(internshipsHtml.includes('"@type":"FAQPage"'));
+  assert.ok(internshipsHtml.includes('<h3 class="text-sm font-bold text-inherit pr-4">'));
+
+  assert.ok(existsSync(new URL('./public/llms.txt', import.meta.url)));
+  const llms = read('./public/llms.txt');
+  for (const needle of ['ANVION IT SERVICES', 'UDYAM-TN-09-0098980', '/services', '/internships', '/about', '/contact']) {
+    assert.ok(llms.includes(needle), `llms.txt missing ${needle}`);
+  }
+
+  for (const caseFile of [
+    './public/case-studies.html',
+    './public/project-homeluxe.html',
+    './public/project-smart-invoice-builder.html',
+    './public/project-eduverify.html',
+  ]) {
+    const html = read(caseFile);
+    assert.ok(html.includes('<article') && html.includes('<section'), `${caseFile} missing semantic article/section tags`);
+    assert.ok(html.includes('>Problem</h') && html.includes('>Tech Stack</h') && html.includes('>Outcome</h'), `${caseFile} missing Problem/Tech Stack/Outcome headings`);
+  }
+
+  // Validate strict JSON-LD syntax on every public built HTML page
+  const publicDir = new URL('./public/', import.meta.url);
+  const htmlFiles = [
+    ...readdirSync(publicDir).filter((f) => f.endsWith('.html') && !f.startsWith('admin') && f !== 'forgot-password.html' && f !== '404.html'),
+    ...readdirSync(new URL('./public/solutions/', import.meta.url)).filter((f) => f.endsWith('.html')).map((f) => `solutions/${f}`),
+  ];
+
+  for (const rel of htmlFiles) {
+    const html = read('./public/' + rel);
+    const scripts = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+    assert.ok(scripts.length > 0, `${rel} missing JSON-LD`);
+    let hasProfService = false;
+    for (const m of scripts) {
+      const parsed = JSON.parse(m[1]);
+      const jsonStr = JSON.stringify(parsed);
+      if (jsonStr.includes('"ProfessionalService"') && jsonStr.includes('UDYAM-TN-09-0098980') && jsonStr.includes('+91-9150270802')) {
+        hasProfService = true;
+      }
+    }
+    assert.ok(hasProfService, `${rel} must include complete ProfessionalService schema entity`);
+  }
 });

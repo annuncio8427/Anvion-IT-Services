@@ -7,40 +7,14 @@
   <meta name="description" content="Discover commercial digital solutions engineered by ANVION IT SERVICES — from verified real estate marketplaces and offline-first mobile billing engines to air-gapped desktop validation software and industrial IoT telemetry." />
   
   <!-- Tailwind CSS CDN with plugins -->
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="stylesheet" href="/css/tailwind.min.css"/>
   
   <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet"/>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
   
   <!-- Custom Stylesheet -->
   <link rel="stylesheet" href="css/custom-styles.css"/>
-
-  <script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            "surface": "#0E1015",
-            "surface-low": "#060709",
-            "surface-card": "#11141C",
-            "surface-border": "rgba(255, 255, 255, 0.08)",
-            "brand-blue": "#00A3FF",
-            "brand-blue-hover": "#008BE5",
-            "brand-cyan": "#00F5FF",
-            "brand-purple": "#8B5CF6",
-            "brand-emerald": "#10B981"
-          },
-          fontFamily: {
-            sans: ["Inter", "sans-serif"],
-            display: ["Plus Jakarta Sans", "sans-serif"],
-            mono: ["JetBrains Mono", "monospace"]
-          }
-        }
-      }
-    };
-  </script>
 
   <style>
     body {
@@ -97,7 +71,7 @@
       <!-- Brand Logo -->
       <a href="index.html" class="flex items-center gap-3.5 group">
         <div class="h-10 w-10 rounded-xl bg-surface border border-white/10 flex items-center justify-center p-1.5 group-hover:border-brand-blue group-hover:shadow-[0_0_15px_rgba(0,163,255,0.4)] transition-all">
-          <img alt="ANVION Logo" class="h-full w-full object-contain filter brightness-110" src="images/logo.png"/>
+          <img alt="ANVION Logo" class="h-full w-full object-contain filter brightness-110" src="images/logo.webp" width="256" height="256" />
         </div>
         <div class="flex flex-col">
           <span class="font-display font-extrabold text-lg tracking-tight text-white group-hover:text-brand-blue transition-colors leading-tight">
@@ -149,27 +123,34 @@
         </div>
 
         <h1 class="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold text-white leading-[1.12] tracking-tight">
-          Translating Complex Realities Into <br/>
-          <span class="text-gradient-hero">Scalable Digital Systems.</span>
+          Custom Websites, Offline Billing &amp; Workflow Tools <br/>
+          <span class="text-gradient-hero">Built for Your Business.</span>
         </h1>
         
         <p class="text-lg md:text-xl text-neutral-300 mt-6 leading-relaxed max-w-3xl">
-          We engineer high-performance software architectures designed around your operating bottlenecks — from air-gapped data validation and offline-first mobile billing to verified luxury real estate portals and industrial IoT telemetry.
+          We replace slow manual paperwork with fast websites, mobile billing apps, and Excel validation tools designed around how your team actually works.
         </p>
 
         <!-- CTA Buttons Row -->
-        <div class="flex flex-wrap items-center gap-4 mt-8">
-          <a href="#core-solutions" class="bg-brand-blue hover:bg-brand-blue-hover text-white font-bold text-sm px-7 py-3.5 rounded-xl shadow-lg shadow-brand-blue/30 transition-all btn-glow inline-flex items-center gap-2">
-            <span>Explore Core Solutions</span>
-            <span class="material-symbols-outlined text-base">arrow_downward</span>
-          </a>
-          <a href="https://wa.me/919150270802?text=Hi%20ANVION,%20I%20would%20like%20to%20discuss%20a%20technical%20solution." target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm px-6 py-3.5 rounded-xl shadow-lg shadow-emerald-600/30 transition-all inline-flex items-center gap-2">
-            <span class="material-symbols-outlined text-base">chat</span>
-            <span>Discuss on WhatsApp</span>
-          </a>
-          <a href="start-a-project.html" class="bg-white/5 hover:bg-white/10 text-white font-bold text-sm px-6 py-3.5 rounded-xl border border-white/10 hover:border-brand-blue/40 transition-all">
-            Start a Project
-          </a>
+        <div class="space-y-3 mt-8">
+          <div class="flex flex-wrap items-center gap-5">
+            <a href="contact.html#contactForm" class="bg-brand-blue hover:bg-brand-blue-hover text-white font-bold text-sm px-8 py-4 rounded-xl shadow-lg shadow-brand-blue/30 transition-all btn-glow inline-flex items-center gap-2">
+              <span>Get a Free Quote</span>
+              <span class="material-symbols-outlined text-base">arrow_forward</span>
+            </a>
+            <a href="#core-solutions" class="text-neutral-300 hover:text-white font-medium text-sm underline underline-offset-4 decoration-white/25 transition-colors inline-flex items-center gap-1.5 py-2">
+              <span>Explore Solutions</span>
+              <span class="material-symbols-outlined text-base">arrow_downward</span>
+            </a>
+            <a href="https://wa.me/919150270802?text=Hi%20ANVION,%20I%20would%20like%20to%20discuss%20a%20technical%20solution." target="_blank" rel="noopener noreferrer" class="text-neutral-400 hover:text-white font-medium text-sm transition-colors inline-flex items-center gap-1.5 py-2">
+              <span class="material-symbols-outlined text-base text-emerald-400">chat</span>
+              <span>WhatsApp Chat</span>
+            </a>
+          </div>
+          <p class="text-xs text-neutral-400 flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-emerald-400 text-sm">bolt</span>
+            <span>Direct founder reply in under 2 hours &bull; No obligation</span>
+          </p>
         </div>
       </div>
 
@@ -210,6 +191,37 @@
           <p class="text-2xl lg:text-3xl font-display font-extrabold text-white">Air-Gapped</p>
           <p class="text-xs text-neutral-400 mt-1 uppercase tracking-wider font-mono">Strict Data Privacy</p>
         </div>
+      </div>
+    </section>
+
+    <!-- Tailored Business Playbooks -->
+    <section class="px-6 md:px-12 py-12 max-w-7xl mx-auto border-t border-white/10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+        <div>
+          <p class="text-xs font-mono uppercase tracking-[0.2em] text-brand-blue mb-1.5">INDUSTRY PLAYBOOKS</p>
+          <h2 class="text-2xl lg:text-3xl font-display font-extrabold text-white">Focused Solutions Built for Your Business Type</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-neutral-400 max-w-md">Pick your industry below to see exact workflows, deliverables, and timelines tailored to your day-to-day bottlenecks.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <a href="solutions/clinics.html" class="tech-border rounded-2xl p-6 bg-surface hover:border-brand-blue/50 transition-all group block">
+          <span class="text-[11px] font-mono font-bold uppercase text-brand-blue">Healthcare &amp; Dental</span>
+          <h3 class="font-display font-bold text-lg text-white mt-2 group-hover:text-brand-blue transition-colors">Clinics &amp; Doctors</h3>
+          <p class="text-xs text-neutral-400 mt-1.5 leading-relaxed">Mobile clinic websites, 1-tap WhatsApp slot booking, Google Maps ranking &amp; fast OP billing.</p>
+          <span class="inline-flex items-center gap-1 text-xs font-bold text-brand-blue mt-4">View Clinic Solution <span class="material-symbols-outlined text-sm">arrow_forward</span></span>
+        </a>
+        <a href="solutions/retail-billing.html" class="tech-border rounded-2xl p-6 bg-surface hover:border-brand-blue/50 transition-all group block">
+          <span class="text-[11px] font-mono font-bold uppercase text-emerald-400">Shops &amp; Wholesalers</span>
+          <h3 class="font-display font-bold text-lg text-white mt-2 group-hover:text-emerald-400 transition-colors">Retail &amp; Field Billing</h3>
+          <p class="text-xs text-neutral-400 mt-1.5 leading-relaxed">Offline-first billing apps, instant A4/thermal PDFs, UPI QR payment links &amp; Excel stock automation.</p>
+          <span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-400 mt-4">View Retail Billing Solution <span class="material-symbols-outlined text-sm">arrow_forward</span></span>
+        </a>
+        <a href="solutions/startups.html" class="tech-border rounded-2xl p-6 bg-surface hover:border-brand-blue/50 transition-all group block">
+          <span class="text-[11px] font-mono font-bold uppercase text-purple-400">Founders &amp; MVPs</span>
+          <h3 class="font-display font-bold text-lg text-white mt-2 group-hover:text-purple-400 transition-colors">Startups &amp; New Products</h3>
+          <p class="text-xs text-neutral-400 mt-1.5 leading-relaxed">2–5 week fixed-price React &amp; Flutter MVP sprints with 100% Git repository &amp; IP handover.</p>
+          <span class="inline-flex items-center gap-1 text-xs font-bold text-purple-400 mt-4">View Startup MVP Solution <span class="material-symbols-outlined text-sm">arrow_forward</span></span>
+        </a>
       </div>
     </section>
 
@@ -709,18 +721,25 @@
             Schedule a direct architecture consultation with ANVION IT SERVICES. We analyze your requirements, identify scale risks, and construct a delivery roadmap tailored to your budget.
           </p>
 
-          <div class="flex flex-wrap items-center gap-4 mt-8">
-            <a href="start-a-project.html" class="bg-brand-blue hover:bg-brand-blue-hover text-white font-bold text-sm px-8 py-4 rounded-xl shadow-lg shadow-brand-blue/30 transition-all btn-glow inline-flex items-center gap-2">
-              <span>Start a Project</span>
-              <span class="material-symbols-outlined text-base">arrow_forward</span>
-            </a>
-            <a href="https://wa.me/919150270802?text=Hi%20ANVION,%20I%20would%20like%20to%20discuss%20a%20technical%20solution." target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm px-7 py-4 rounded-xl shadow-lg shadow-emerald-600/30 transition-all inline-flex items-center gap-2">
-              <span class="material-symbols-outlined text-base">chat</span>
-              <span>WhatsApp: +91 9150270802</span>
-            </a>
-            <a href="contact.html" class="bg-white/5 hover:bg-white/10 text-white font-bold text-sm px-7 py-4 rounded-xl border border-white/10 hover:border-brand-blue/40 transition-all">
-              Contact Sales
-            </a>
+          <div class="space-y-3 mt-8">
+            <div class="flex flex-wrap items-center gap-5">
+              <a href="contact.html#contactForm" class="bg-brand-blue hover:bg-brand-blue-hover text-white font-bold text-sm px-8 py-4 rounded-xl shadow-lg shadow-brand-blue/30 transition-all btn-glow inline-flex items-center gap-2">
+                <span>Get a Free Quote</span>
+                <span class="material-symbols-outlined text-base">arrow_forward</span>
+              </a>
+              <a href="pricing.html#consultation" class="text-neutral-300 hover:text-white font-medium text-sm underline underline-offset-4 decoration-white/25 transition-colors inline-flex items-center gap-1.5 py-2">
+                <span class="material-symbols-outlined text-base text-brand-blue">calendar_month</span>
+                <span>Book a 15-Min Call</span>
+              </a>
+              <a href="https://wa.me/919150270802?text=Hi%20ANVION,%20I%20would%20like%20to%20discuss%20a%20technical%20solution." target="_blank" rel="noopener noreferrer" class="text-neutral-400 hover:text-white font-medium text-sm transition-colors inline-flex items-center gap-1.5 py-2">
+                <span class="material-symbols-outlined text-base text-emerald-400">chat</span>
+                <span>WhatsApp: +91 9150270802</span>
+              </a>
+            </div>
+            <p class="text-xs text-neutral-400 flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-emerald-400 text-sm">bolt</span>
+              <span>Direct founder reply in under 2 hours &bull; Clear scope &amp; fixed milestones</span>
+            </p>
           </div>
 
           <div class="flex flex-wrap items-center gap-6 mt-8 pt-6 border-t border-white/10 text-xs text-neutral-400 font-mono">
@@ -742,7 +761,7 @@
       <div class="flex flex-col gap-4">
         <div class="flex items-center gap-3.5">
           <div class="h-10 w-10 rounded-xl bg-surface border border-white/10 flex items-center justify-center p-1.5">
-            <img alt="ANVION Logo" class="h-full w-full object-contain filter brightness-110" src="images/logo.png"/>
+            <img alt="ANVION Logo" class="h-full w-full object-contain filter brightness-110" src="images/logo.webp" width="256" height="256" />
           </div>
           <div>
             <span class="font-display font-extrabold text-lg text-white">ANVION</span>
@@ -844,6 +863,8 @@
           <a class="text-neutral-400 hover:text-white transition-colors underline" href="privacy-policy.html">Privacy Policy</a>
           <span class="text-neutral-600">•</span>
           <a class="text-neutral-400 hover:text-white transition-colors underline" href="terms-of-service.html">Terms of Service</a>
+          <span class="text-neutral-600">•</span>
+          <a class="text-neutral-400 hover:text-white transition-colors underline" href="refund-policy.html">Refund Policy</a>
         </div>
       </div>
 
@@ -933,8 +954,8 @@
     });
   </script>
 
-  <script src="js/navbar.js"></script>
+  <script src="js/navbar.js" defer></script>
   <!-- Universal ANVION AI Assistant & WhatsApp Suite -->
-  <script src="js/anvion-ai.js"></script>
+  <script src="js/anvion-ai.js" defer></script>
 </body>
 </html>

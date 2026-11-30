@@ -18,7 +18,7 @@ function initNavbar() {
   // 1. Optimize any legacy bloated base64 logo in header
   const logoImgs = header.querySelectorAll("img[src*='data:image/png;base64']");
   logoImgs.forEach(img => {
-    img.src = "images/logo.png";
+    img.src = "/images/logo.webp";
     img.classList.remove("p-1");
     img.classList.add("object-contain");
   });
@@ -34,18 +34,33 @@ function initNavbar() {
 }
 
 /**
+ * Normalizes a route path or link href into a comparable base slug.
+ */
+function normalizeNavSlug(rawPath) {
+  const clean = String(rawPath || "").split("?")[0].split("#")[0];
+  const segment = clean.split("/").pop().replace(/\.html$/i, "");
+  return segment || "index";
+}
+
+function getActiveNavSlug() {
+  const path = (window.location.pathname || "").replace(/\\/g, "/").toLowerCase();
+  if (path.includes("/solutions/")) return "solution";
+  return normalizeNavSlug(path);
+}
+
+/**
  * Highlights current active link based on window.location.pathname
  */
 function highlightActiveLink(header) {
-  const currentPath = window.location.pathname.split("/").pop() || "index.html";
+  const activeSlug = getActiveNavSlug();
   const navLinks = header.querySelectorAll("nav a");
 
   navLinks.forEach(link => {
     const href = link.getAttribute("href");
     if (!href) return;
-    const linkPath = href.split("/").pop();
+    const linkSlug = normalizeNavSlug(href);
 
-    if (linkPath === currentPath || (currentPath === "" && linkPath === "index.html")) {
+    if (linkSlug === activeSlug || (activeSlug === "solutions" && linkSlug === "solution")) {
       link.classList.add("text-white", "font-bold", "border-b-2", "border-brand-blue", "pb-1");
       link.classList.remove("text-on-surface-variant", "text-neutral-400", "text-neutral-300");
     } else {
@@ -58,6 +73,8 @@ function highlightActiveLink(header) {
  * Creates and connects the mobile sliding drawer
  */
 function setupMobileDrawer(header) {
+  const isNestedSolution = (window.location.pathname || "").replace(/\\/g, "/").includes("/solutions/");
+  const navPrefix = window.location.protocol === "file:" ? (isNestedSolution ? "../" : "") : "/";
   let drawer = document.getElementById("anvionMobileDrawer");
   if (!drawer) {
     drawer = document.createElement("div");
@@ -73,7 +90,7 @@ function setupMobileDrawer(header) {
           <!-- Header -->
           <div class="flex items-center justify-between pb-6 border-b border-white/10">
             <div class="flex items-center gap-2.5">
-              <img src="images/logo.png" alt="ANVION" class="h-8 w-8 object-contain"/>
+              <img src="/images/logo.webp" alt="ANVION" width="32" height="32" loading="lazy" decoding="async" class="h-8 w-8 object-contain"/>
               <span class="font-display font-extrabold text-lg text-white">ANVION</span>
             </div>
             <button id="closeMobileDrawer" class="text-neutral-400 hover:text-white p-1" aria-label="Close navigation">
@@ -83,39 +100,39 @@ function setupMobileDrawer(header) {
 
           <!-- Nav Links -->
           <nav class="flex flex-col space-y-1.5 pt-4" id="mobileDrawerNav">
-            <a href="index.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold text-neutral-300 hover:text-white hover:bg-white/5 transition-all">
+            <a href="${navPrefix}index.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold text-neutral-300 hover:text-white hover:bg-white/5 transition-all">
               <span class="material-symbols-outlined text-base">home</span>
               Home
             </a>
-            <a href="services.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold text-neutral-300 hover:text-white hover:bg-white/5 transition-all">
+            <a href="${navPrefix}services.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold text-neutral-300 hover:text-white hover:bg-white/5 transition-all">
               <span class="material-symbols-outlined text-base">handyman</span>
               Services
             </a>
-            <a href="solution.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold text-neutral-300 hover:text-white hover:bg-white/5 transition-all">
+            <a href="${navPrefix}solution.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold text-neutral-300 hover:text-white hover:bg-white/5 transition-all">
               <span class="material-symbols-outlined text-base">hub</span>
               Solutions
             </a>
-            <a href="projects.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold text-neutral-300 hover:text-white hover:bg-white/5 transition-all">
+            <a href="${navPrefix}projects.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold text-neutral-300 hover:text-white hover:bg-white/5 transition-all">
               <span class="material-symbols-outlined text-base">folder_open</span>
               Projects
             </a>
-            <a href="portfolio.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold text-neutral-300 hover:text-white hover:bg-white/5 transition-all">
+            <a href="${navPrefix}portfolio.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold text-neutral-300 hover:text-white hover:bg-white/5 transition-all">
               <span class="material-symbols-outlined text-base">grid_view</span>
               Portfolio
             </a>
-            <a href="case-studies.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold text-neutral-300 hover:text-white hover:bg-white/5 transition-all">
+            <a href="${navPrefix}case-studies.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold text-neutral-300 hover:text-white hover:bg-white/5 transition-all">
               <span class="material-symbols-outlined text-base">analytics</span>
               Case Studies
             </a>
-            <a href="about.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold text-neutral-300 hover:text-white hover:bg-white/5 transition-all">
+            <a href="${navPrefix}about.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold text-neutral-300 hover:text-white hover:bg-white/5 transition-all">
               <span class="material-symbols-outlined text-base">groups</span>
               About
             </a>
-            <a href="careers.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold text-neutral-300 hover:text-white hover:bg-white/5 transition-all">
+            <a href="${navPrefix}careers.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold text-neutral-300 hover:text-white hover:bg-white/5 transition-all">
               <span class="material-symbols-outlined text-base">work</span>
               Careers
             </a>
-            <a href="contact.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold text-neutral-300 hover:text-white hover:bg-white/5 transition-all">
+            <a href="${navPrefix}contact.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold text-neutral-300 hover:text-white hover:bg-white/5 transition-all">
               <span class="material-symbols-outlined text-base">mail</span>
               Contact
             </a>
@@ -130,7 +147,7 @@ function setupMobileDrawer(header) {
             </svg>
             Chat on WhatsApp
           </a>
-          <a href="start-a-project.html" class="w-full py-2.5 rounded-xl bg-brand-blue hover:bg-brand-blue-hover text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-brand-blue/30 transition-all btn-glow">
+          <a href="${navPrefix}start-a-project.html" class="w-full py-2.5 rounded-xl bg-brand-blue hover:bg-brand-blue-hover text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-brand-blue/30 transition-all btn-glow">
             Start a Project
           </a>
         </div>
@@ -140,13 +157,13 @@ function setupMobileDrawer(header) {
   }
 
   // Highlight active link in mobile drawer
-  const currentPath = window.location.pathname.split("/").pop() || "index.html";
+  const activeSlug = getActiveNavSlug();
   const drawerLinks = drawer.querySelectorAll("nav a");
   drawerLinks.forEach(link => {
     const href = link.getAttribute("href");
     if (!href) return;
-    const linkPath = href.split("/").pop();
-    if (linkPath === currentPath || (currentPath === "" && linkPath === "index.html")) {
+    const linkSlug = normalizeNavSlug(href);
+    if (linkSlug === activeSlug || (activeSlug === "solutions" && linkSlug === "solution")) {
       link.classList.add("text-brand-blue", "bg-brand-blue/10", "font-bold");
       link.classList.remove("text-neutral-300");
     }
