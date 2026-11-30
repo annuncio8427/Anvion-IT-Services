@@ -433,20 +433,30 @@ test('Express backend starts in Vercel mode and answers the health endpoint', as
     });
     assert.equal(invalidContactRes.status, 400);
 
-    for (const nicheRoute of ['/solutions/clinics', '/solutions/retail-billing', '/solutions/startups']) {
-      const nicheRes = await fetch('http://127.0.0.1:' + address.port + nicheRoute);
-      const nicheHtml = await nicheRes.text();
-      assert.equal(nicheRes.status, 200, nicheRoute + ' must respond HTTP 200');
-      assert.ok(nicheHtml.includes('Direct founder reply in under 2 hours'), nicheRoute + ' must display response guarantee');
-    }
-
-    for (const legalRoute of ['/privacy-policy', '/terms-of-service', '/refund-policy', '/404']) {
-      const legalRes = await fetch('http://127.0.0.1:' + address.port + legalRoute);
-      const legalHtml = await legalRes.text();
-      assert.equal(legalRes.status, 200, legalRoute + ' must respond HTTP 200');
-      if (legalRoute === '/404') {
-        assert.ok(legalHtml.includes('href="/"') && legalHtml.includes('href="/services"') && legalHtml.includes('href="/contact"'));
+    for (const [route, file] of [
+      ['/solutions/clinics', 'solutions/clinics.html'],
+      ['/solutions/retail-billing', 'solutions/retail-billing.html'],
+      ['/solutions/startups', 'solutions/startups.html'],
+      ['/privacy-policy', 'privacy-policy.html'],
+      ['/terms-of-service', 'terms-of-service.html'],
+      ['/refund-policy', 'refund-policy.html'],
+      ['/404', '404.html'],
+    ]) {
+      const res = await fetch('http://127.0.0.1:' + address.port + route, { redirect: 'manual' });
+      if (process.env.VERCEL) {
+        assert.equal(res.status, 308, route + ' must redirect cleanly in Vercel mode');
+        assert.equal(res.headers.get('location'), '/' + file);
+      } else {
+        const html = await res.text();
+        assert.equal(res.status, 200, route + ' must respond HTTP 200 locally');
+        if (route.startsWith('/solutions/')) {
+          assert.ok(html.includes('Direct founder reply in under 2 hours'), route + ' must display response guarantee');
+        }
+        if (route === '/404') {
+          assert.ok(html.includes('href="/"') && html.includes('href="/services"') && html.includes('href="/contact"'));
+        }
       }
+      assert.ok(existsSync(new URL('./public/' + file, import.meta.url)), 'Built file missing: ./public/' + file);
     }
   } finally {
     await new Promise((resolve, reject) => {
