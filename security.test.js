@@ -203,7 +203,7 @@ test('SEO structured data includes the business location and service identity wi
   assert.equal(org.name, 'ANVION IT SERVICES');
   assert.deepEqual(org.alternateName, ['Anvion', 'Anvion IT Services']);
   assert.equal(org.url, 'https://www.anvionitservices.in/');
-  assert.equal(org.logo, 'https://www.anvionitservices.in/images/logo.png');
+  assert.equal(org.logo, 'https://www.anvionitservices.in/anvion-it-services-logo.webp');
   assert.equal(org.hasMap, 'https://share.google/EISNUuvcmOfdXeBbe');
   assert.deepEqual(org.sameAs, [
     'https://www.linkedin.com/in/anvion-it-services-1912163a8',

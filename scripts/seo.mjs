@@ -234,7 +234,7 @@ function buildOrganizationSchema(metadata, siteUrl, organizationId, includeConte
     alternateName: ['Anvion', 'Anvion IT Services'],
     legalName: 'ANVION IT SERVICES',
     url: siteUrl + '/',
-    logo: siteUrl + '/images/logo.png',
+    logo: siteUrl + '/anvion-it-services-logo.webp',
     image: siteUrl + '/images/logo.png',
     hasMap: 'https://share.google/EISNUuvcmOfdXeBbe',
     sameAs: [
