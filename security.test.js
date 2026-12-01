@@ -620,7 +620,8 @@ test('legal compliance pages, custom 404 page, and Microsoft Clarity wiring are 
   assert.ok(notFoundHtml.includes('href="/"'));
   assert.ok(notFoundHtml.includes('href="/services"'));
   assert.ok(notFoundHtml.includes('href="/contact"'));
-  assert.ok(notFoundHtml.includes('src="/images/logo.webp"'));
+  assert.ok(notFoundHtml.includes('src="/anvion-it-services-logo.webp"'));
+  assert.ok(notFoundHtml.includes('alt="ANVION IT SERVICES Logo"'));
   assert.ok(server.includes("res.status(404).sendFile(path.join(publicDir, '404.html'))"));
 });
 
@@ -689,4 +690,11 @@ test('Phase 1-4 SEO, AEO ProfessionalService/FAQPage, GEO llms.txt, and strict J
     }
     assert.ok(hasProfService, `${rel} must include complete ProfessionalService schema entity`);
   }
+
+  assert.ok(existsSync(new URL('./public/anvion-it-services-logo.webp', import.meta.url)));
+  const home = read('./public/index.html');
+  assert.ok(home.includes('<title>ANVION IT SERVICES | Web, App &amp; Software Development in Kanyakumari</title>'));
+  assert.ok(home.includes('<link rel="canonical" href="https://www.anvionitservices.in/">'));
+  assert.ok(home.includes('ANVION IT SERVICES &bull; Govt. MSME Studio'));
+  assert.ok(home.includes('src="/anvion-it-services-logo.webp"') && home.includes('alt="ANVION IT SERVICES Logo"'));
 });

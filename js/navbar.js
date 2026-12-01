@@ -18,7 +18,8 @@ function initNavbar() {
   // 1. Optimize any legacy bloated base64 logo in header
   const logoImgs = header.querySelectorAll("img[src*='data:image/png;base64']");
   logoImgs.forEach(img => {
-    img.src = "/images/logo.webp";
+    img.src = "/anvion-it-services-logo.webp";
+    img.alt = "ANVION IT SERVICES Logo";
     img.classList.remove("p-1");
     img.classList.add("object-contain");
   });
@@ -90,7 +91,7 @@ function setupMobileDrawer(header) {
           <!-- Header -->
           <div class="flex items-center justify-between pb-6 border-b border-white/10">
             <div class="flex items-center gap-2.5">
-              <img src="/images/logo.webp" alt="ANVION" width="32" height="32" loading="lazy" decoding="async" class="h-8 w-8 object-contain"/>
+              <img src="/anvion-it-services-logo.webp" alt="ANVION IT SERVICES Logo" width="32" height="32" loading="lazy" decoding="async" class="h-8 w-8 object-contain"/>
               <span class="font-display font-extrabold text-lg text-white">ANVION</span>
             </div>
             <button id="closeMobileDrawer" class="text-neutral-400 hover:text-white p-1" aria-label="Close navigation">
